@@ -67,6 +67,11 @@ ez::GameScene* ez::Game::GetScene(const std::string& name)
 	return nullptr;
 }
 
+ez::GameScene* ez::Game::GetCurrentScene()
+{
+	return current_scene;
+}
+
 sf::RenderWindow& ez::Game::GetWindow()
 {
 	return m_window;

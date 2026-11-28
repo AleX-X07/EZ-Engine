@@ -15,6 +15,8 @@ namespace ez
 	public:
 		Component(GameObject* owner);
 		virtual ~Component() = default;
+
+		GameObject* GetOwner();
 		
 		virtual void Update(float dt, systeme::Systeme& m_systeme);
 		virtual void Render(sf::RenderWindow& m_window);

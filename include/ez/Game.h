@@ -28,6 +28,7 @@ namespace ez
 		virtual void Render(sf::RenderWindow& m_window);
 
 		GameScene* GetScene(const std::string& name);
+		GameScene* GetCurrentScene();
 		sf::RenderWindow& GetWindow();
 	};
 }

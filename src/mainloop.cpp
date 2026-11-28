@@ -40,6 +40,13 @@ void MainLoop::Update()
 	m_game.Update(dt, m_systeme);	
 }
 
+void MainLoop::UpdatePhysics()
+{
+	auto* c_scene = m_game.GetCurrentScene();
+	m_physics.SetScene(c_scene);
+	m_physics.Update(dt,m_systeme);
+}
+
 void MainLoop::Render()
 {
 	m_game.Render(m_window);	
@@ -56,7 +63,7 @@ void MainLoop::Loop()
 		UpdateTime();
 		ImGui::SFML::Update(m_window, delatTime);
 		Update();
-
+		UpdatePhysics();
 		m_window.clear();
 		Render();
 		ImGui::SFML::Render(m_window);

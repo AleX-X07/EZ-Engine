@@ -1,11 +1,11 @@
 #pragma once
 #include <ez/Component.h>
 
-#include <maths/vecteur/vecteur2d.h>
+#include <maths/maths.h>
 
 namespace ez::components::physics
 {
-	class Rigidbody final : public Component
+	class Rigidbody : public Component
 	{
 	public:
 		maths::TVecteur2<float> Velocity = { 0.0f,0.0f };

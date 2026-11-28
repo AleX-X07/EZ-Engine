@@ -67,6 +67,12 @@
     <Filter Include="Fichiers sources\imgui">
       <UniqueIdentifier>{b37740c6-4112-4984-ac3c-b77a0b5f8577}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\ez\physics">
+      <UniqueIdentifier>{54b42b3f-965a-4c01-a624-8c4e5785f344}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\ez\physics">
+      <UniqueIdentifier>{50bcd79b-a915-464f-a6be-4e59cdf99fc2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\ez\Game.h">
@@ -153,6 +159,9 @@
     <ClInclude Include="include\imgui\imstb_truetype.h">
       <Filter>Fichiers d%27en-tête\imgui</Filter>
     </ClInclude>
+    <ClInclude Include="include\ez\physics\PhysicsManager.h">
+      <Filter>Fichiers d%27en-tête\ez\physics</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ez\Game.cpp">
@@ -205,6 +214,9 @@
     </ClCompile>
     <ClCompile Include="src\imgui\imgui-SFML.cpp">
       <Filter>Fichiers sources\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ez\physics\PhysicsManager.cpp">
+      <Filter>Fichiers sources\ez\physics</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

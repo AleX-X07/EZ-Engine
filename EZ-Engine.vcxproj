@@ -27,6 +27,7 @@
     <ClCompile Include="src\ez\Game.cpp" />
     <ClCompile Include="src\ez\GameObject.cpp" />
     <ClCompile Include="src\ez\GameScene.cpp" />
+    <ClCompile Include="src\ez\physics\PhysicsManager.cpp" />
     <ClCompile Include="src\imgui\imgui-SFML.cpp" />
     <ClCompile Include="src\imgui\imgui.cpp" />
     <ClCompile Include="src\imgui\imgui_draw.cpp" />
@@ -46,6 +47,7 @@
     <ClInclude Include="include\ez\Game.h" />
     <ClInclude Include="include\ez\GameObject.h" />
     <ClInclude Include="include\ez\GameScene.h" />
+    <ClInclude Include="include\ez\physics\PhysicsManager.h" />
     <ClInclude Include="include\imgui\imconfig-SFML.h" />
     <ClInclude Include="include\imgui\imconfig.h" />
     <ClInclude Include="include\imgui\imgui-SFML.h" />

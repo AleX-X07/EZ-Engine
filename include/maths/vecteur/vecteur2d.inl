@@ -31,6 +31,13 @@ namespace maths
 		}
 	}
 
+	template<NumberT T>
+	TVecteur2<T>::TVecteur2(const sf::Vector2f& other) : TVecteur2<T>()
+	{
+		this->m_vec[0] = other.x;
+		this->m_vec[1] = other.y;
+	}
+
 	// Operator
 	template<NumberT T>
 	TVecteur2<T>& TVecteur2<T>::operator=(const TVecteur2<T>& other)

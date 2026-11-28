@@ -4,6 +4,7 @@
 
 #include <systeme/Systeme.h>
 #include <ez/Game.h>
+#include <ez/physics/PhysicsManager.h>
 
 class GameScene;
 
@@ -18,6 +19,7 @@ private:
 
 	systeme::Systeme m_systeme;
 	ez::Game& m_game;
+	ez::physics::PhysicsManager m_physics;
 
 	sf::RenderWindow& m_window;
 
@@ -28,6 +30,7 @@ private:
 	void UpdateEvent();
 	void UpdateTime();
 	void Update();
+	void UpdatePhysics();
 	void Render();
 
 public:

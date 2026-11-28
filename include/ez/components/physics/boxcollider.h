@@ -3,18 +3,14 @@
 
 #include <ez/GameScene.h>
 
-#include <ez/Component.h>
-
-#include <maths/maths.h>
+#include <ez/components/physics/Rigidbody.h>
 
 namespace ez::components::physics
 {
-	class BoxCollider final : public Component
+	class BoxCollider final : public Rigidbody
 	{
 	private:
 		maths::Rectangle m_rect;
-
-		std::vector<GameObject*>* m_listobj = nullptr;
 
 		bool debug = false;
 
@@ -26,8 +22,8 @@ namespace ez::components::physics
 		BoxCollider(GameObject* owner);
 		virtual ~BoxCollider() = default;
 
-		void SetListObject(std::vector<GameObject*>& listobj);
 		void SetSize(maths::TVecteur2<float>& size);
+		maths::Rectangle& GetRectangle();
 
 		//void Debug();
 
@@ -36,11 +32,9 @@ namespace ez::components::physics
 		bool OnTriggerStay(GameObject& other);
 		bool OnTriggerLeave(GameObject& other);
 
-		virtual void Update(float dt, systeme::Systeme& m_systeme) override;
-		virtual void Render(sf::RenderWindow& m_window) override;
-
-	private:
 		bool CheckCollisionAABB(GameObject& other);
-		void ResolveCollisionAABB(GameObject& other);
+
+		virtual void Update(float dt, systeme::Systeme& m_systeme);
+		virtual void Render(sf::RenderWindow& m_window) override;
 	};
 }

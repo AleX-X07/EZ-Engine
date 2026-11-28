@@ -4,6 +4,11 @@ ez::Component::Component(GameObject* owner) : m_owner(owner)
 {
 }
 
+ez::GameObject* ez::Component::GetOwner()
+{
+    return m_owner;
+}
+
 void ez::Component::Update(float dt, systeme::Systeme& m_systeme)
 {
 }
