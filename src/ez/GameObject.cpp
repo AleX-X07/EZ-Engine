@@ -54,22 +54,27 @@ void ez::GameObject::Render(sf::RenderWindow& m_window)
 void ez::GameObject::Imgui()
 {
 	ImGui::PushID(this);
-	if (ImGui::CollapsingHeader(m_name.c_str()))
+	if (ImGui::TreeNode(m_name.c_str()))
 	{
 		ImGui::DragFloat2("Position", &m_transform.m_position.x, 1.0f);
 		ImGui::DragFloat2("Scale", &m_transform.m_scale.x, 1.0f);
 
 		ImGui::DragInt("Order", &m_order);
 
-		for (auto* comp : m_components)
+		if (ImGui::TreeNode("Components"))
 		{
-			if (comp)
+			for (auto* comp : m_components)
 			{
-				ImGui::PushID(comp);
-				comp->Imgui();
-				ImGui::PopID();
+				if (comp)
+				{
+					ImGui::PushID(comp);
+					comp->Imgui();
+					ImGui::PopID();
+				}
 			}
+			ImGui::TreePop();
 		}
+		ImGui::TreePop();
 	}
 	ImGui::PopID();
 }
