@@ -73,6 +73,9 @@
     <Filter Include="Fichiers sources\ez\physics">
       <UniqueIdentifier>{50bcd79b-a915-464f-a6be-4e59cdf99fc2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\data">
+      <UniqueIdentifier>{acb1df75-feaa-48e9-b74e-133289b58de1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\ez\Game.h">
@@ -161,6 +164,9 @@
     </ClInclude>
     <ClInclude Include="include\ez\physics\PhysicsManager.h">
       <Filter>Fichiers d%27en-tête\ez\physics</Filter>
+    </ClInclude>
+    <ClInclude Include="include\data\Transform.h">
+      <Filter>Fichiers d%27en-tête\data</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

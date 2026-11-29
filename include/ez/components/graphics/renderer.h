@@ -3,6 +3,8 @@
 
 #include <ez/Component.h>
 
+#include <maths/maths.h>
+
 namespace ez::components::graphics
 {
 	class Renderer final :
@@ -10,6 +12,7 @@ namespace ez::components::graphics
 	{
 	private:
 		sf::RectangleShape m_rect;
+		maths::TVecteur2<float> m_size = { 1.0f,1.0f };
 		sf::Color m_color;
 
 		sf::Texture* m_texture;

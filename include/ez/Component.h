@@ -20,5 +20,6 @@ namespace ez
 		
 		virtual void Update(float dt, systeme::Systeme& m_systeme);
 		virtual void Render(sf::RenderWindow& m_window);
+		virtual void Imgui();
 	};
 }

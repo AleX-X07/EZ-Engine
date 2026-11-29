@@ -4,12 +4,9 @@
 
 ez::components::graphics::Renderer::Renderer(GameObject* owner) : Component(owner), m_texture(nullptr), m_color({ 255,255,255,255 })
 {
-	sf::Vector2f pos = { m_owner->GetTransform().x, m_owner->GetTransform().y };
-	sf::Vector2f size{ m_owner->GetSize().x, m_owner->GetSize().y };
-
-	m_rect.setSize(size);
-	m_rect.setOrigin(size / 2.0f);
-	m_rect.setPosition(pos);
+	m_rect.setSize(m_size);
+	m_rect.setOrigin(m_size / 2.0f);
+	m_rect.setPosition(m_owner->GetTransform().m_position);
 
 	m_rect.setFillColor(m_color);
 }
@@ -55,10 +52,12 @@ const sf::RectangleShape& ez::components::graphics::Renderer::GetRect() const
 
 void ez::components::graphics::Renderer::Update(float dt, systeme::Systeme& m_systeme)
 {
-	sf::Vector2f pos = { m_owner->GetTransform().x, m_owner->GetTransform().y};
-	sf::Vector2f size = { m_owner->GetSize().x, m_owner->GetSize().y };
-	m_rect.setPosition(pos);
+	auto& scale = m_owner->GetTransform().m_scale;
+	sf::Vector2f size = { m_size.x * scale.x, m_size.y * scale.y };
+
+	m_rect.setPosition(m_owner->GetTransform().m_position);
 	m_rect.setSize(size);
+	m_rect.setOrigin(size / 2.0f);
 }
 
 void ez::components::graphics::Renderer::Render(sf::RenderWindow& m_window)

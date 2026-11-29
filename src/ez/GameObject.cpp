@@ -5,7 +5,7 @@
 #include <ez/GameScene.h>
 
 
-ez::GameObject::GameObject(GameScene& current_scene, const std::string& name) : m_name(name), m_transform({ 0,0 }), m_size({ 50,50 }), m_current_scene(current_scene)
+ez::GameObject::GameObject(GameScene& current_scene, const std::string& name) : m_name(name), m_current_scene(current_scene)
 {
 }
 
@@ -37,6 +37,7 @@ void ez::GameObject::Update(float dt, systeme::Systeme& m_systeme)
 			comp->Update(dt, m_systeme);
 		}
 	}
+	Imgui();
 }
 
 void ez::GameObject::Render(sf::RenderWindow& m_window)
@@ -50,17 +51,40 @@ void ez::GameObject::Render(sf::RenderWindow& m_window)
 	}
 }
 
+void ez::GameObject::Imgui()
+{
+	ImGui::PushID(this);
+	if (ImGui::CollapsingHeader(m_name.c_str()))
+	{
+		ImGui::DragFloat2("Position", &m_transform.m_position.x, 1.0f);
+		ImGui::DragFloat2("Scale", &m_transform.m_scale.x, 1.0f);
+
+		ImGui::DragInt("Order", &m_order);
+
+		for (auto* comp : m_components)
+		{
+			if (comp)
+			{
+				ImGui::PushID(comp);
+				comp->Imgui();
+				ImGui::PopID();
+			}
+		}
+	}
+	ImGui::PopID();
+}
+
 const std::string& ez::GameObject::GetName() const
 {
 	return m_name;
 }
 
-maths::TVecteur2<float>& ez::GameObject::GetTransform()
+data::Transform2D& ez::GameObject::GetTransform()
 {
 	return m_transform;
 }
-
-maths::TVecteur2<float>& ez::GameObject::GetSize()
-{
-	return m_size;
-}
+//
+//maths::TVecteur2<float>& ez::GameObject::GetSize()
+//{
+//	return m_size;
+//}

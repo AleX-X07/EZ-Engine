@@ -22,6 +22,23 @@ namespace maths
 
 		// Operator
 		TVecteur2<T>& operator=(const TVecteur2<T>& other);
+		operator sf::Vector2f();
+		operator TVecteur<T, 2>();
+
+		TVecteur2<T> operator+(const TVecteur2<T>& other);
+		TVecteur2<T>& operator+=(const TVecteur2<T>& other);
+
+		TVecteur2<T> operator-(const TVecteur2<T>& other);
+		TVecteur2<T>& operator-=(const TVecteur2<T>& other);
+
+		TVecteur2<T> operator*(const T& other);
+		TVecteur2<T>& operator*=(const T& other);
+
+		TVecteur2<T> operator/(const T& other);
+		TVecteur2<T>& operator/=(const T& other);
+
+		bool operator==(const TVecteur2<T>& other);
+		bool operator!=(const TVecteur2<T>& other);
 
 		// Function
 		T CrossProduct(const TVecteur2<T>& other);

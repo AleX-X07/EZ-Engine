@@ -12,6 +12,7 @@ class MainLoop
 {
 private:
 	bool run = true;
+	bool focus = true;
 
 	sf::Clock m_clock;
 	float dt = 0.0f;

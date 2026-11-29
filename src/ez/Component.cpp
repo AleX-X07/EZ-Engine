@@ -16,3 +16,7 @@ void ez::Component::Update(float dt, systeme::Systeme& m_systeme)
 void ez::Component::Render(sf::RenderWindow& m_window)
 {
 }
+
+void ez::Component::Imgui()
+{
+}

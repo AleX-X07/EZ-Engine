@@ -26,15 +26,16 @@ void ez::physics::PhysicsManager::SetScene(ez::GameScene* scene)
 
 void ez::physics::PhysicsManager::ResolveCollisionAABB(GameObject& obj, GameObject& other)
 {
-	auto m_pos = obj.GetTransform();
-	auto m_size = obj.GetSize();
+	auto* obj_comp = obj.GetComponent<ez::components::physics::BoxCollider>();
+	auto* other_comp = other.GetComponent<ez::components::physics::BoxCollider>();
 
-	auto* comp = other.GetComponent<ez::components::physics::BoxCollider>();
+	auto& m_pos = obj.GetTransform().m_position;
+	auto m_size = obj_comp->GetRectangle().GetSize();
 
-	if (comp)
+	if (obj_comp && other_comp)
 	{
-		auto m_target_pos = comp->GetRectangle().GetPosition();
-		auto m_target_size = comp->GetRectangle().GetSize();
+		auto m_target_pos = other_comp->GetRectangle().GetPosition();
+		auto m_target_size = other_comp->GetRectangle().GetSize();
 
 		auto distX = m_pos.x - m_target_pos.x;
 		auto distY = m_pos.y - m_target_pos.y;
@@ -48,22 +49,22 @@ void ez::physics::PhysicsManager::ResolveCollisionAABB(GameObject& obj, GameObje
 		{
 			if (distX > 0)
 			{
-				obj.GetTransform().x = m_target_pos.x + (m_target_size.x / 2.f) + (m_size.x / 2.f);
+				m_pos.x = m_target_pos.x + (m_target_size.x / 2.f) + (m_size.x / 2.f);
 			}
 			else
 			{
-				obj.GetTransform().x = m_target_pos.x - (m_target_size.x / 2.f) - (m_size.x / 2.f);
+				m_pos.x = m_target_pos.x - (m_target_size.x / 2.f) - (m_size.x / 2.f);
 			}
 		}
 		else
 		{
 			if (distY > 0)
 			{
-				obj.GetTransform().y = m_target_pos.y + (m_target_size.y / 2.f) + (m_size.y / 2.f);
+				m_pos.y = m_target_pos.y + (m_target_size.y / 2.f) + (m_size.y / 2.f);
 			}
 			else
 			{
-				obj.GetTransform().y = m_target_pos.y - (m_target_size.y / 2.f) - (m_size.y / 2.f);
+				m_pos.y = m_target_pos.y - (m_target_size.y / 2.f) - (m_size.y / 2.f);
 			}
 		}
 	}

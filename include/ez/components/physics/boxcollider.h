@@ -10,7 +10,7 @@ namespace ez::components::physics
 	class BoxCollider final : public Rigidbody
 	{
 	private:
-		maths::Rectangle m_rect;
+		maths::Rectangle m_rect = maths::Rectangle(maths::TVecteur2<float>({ 1.0f, 1.0f }));
 
 		bool debug = false;
 

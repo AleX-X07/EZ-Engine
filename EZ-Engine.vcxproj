@@ -39,6 +39,7 @@
     <ClCompile Include="src\systeme\Systeme.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\data\Transform.h" />
     <ClInclude Include="include\ez\Component.h" />
     <ClInclude Include="include\ez\components\graphics\Camera.h" />
     <ClInclude Include="include\ez\components\graphics\Renderer.h" />

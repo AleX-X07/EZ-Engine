@@ -24,6 +24,12 @@ void MainLoop::UpdateEvent()
 		{
 			m_window.close();
 		}
+		if (event->is<sf::Event::FocusLost>()) {
+			focus = false;
+		}
+		if (event->is<sf::Event::FocusGained>()) {
+			focus = true;
+		}
 	}
 }
 
@@ -60,13 +66,15 @@ void MainLoop::Loop()
 	while (run)
 	{
 		UpdateEvent();
-		UpdateTime();
-		ImGui::SFML::Update(m_window, delatTime);
-		Update();
-		UpdatePhysics();
-		m_window.clear();
-		Render();
-		ImGui::SFML::Render(m_window);
-		m_window.display();
+		if (focus)
+		{
+			UpdateTime();
+			ImGui::SFML::Update(m_window, delatTime);
+			Update();
+			UpdatePhysics();		m_window.clear();
+			Render();
+			ImGui::SFML::Render(m_window);
+			m_window.display();
+		}
 	}
 }

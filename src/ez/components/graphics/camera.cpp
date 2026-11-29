@@ -4,8 +4,7 @@
 
 ez::components::graphics::Camera::Camera(GameObject* owner) : Component(owner), m_target(nullptr)
 {
-	sf::Vector2f pos = { m_owner->GetTransform().x, m_owner->GetTransform().y };
-	m_view.setCenter(pos);
+	m_view.setCenter(m_owner->GetTransform().m_position);
 }
 
 void ez::components::graphics::Camera::SetCamera(const sf::Vector2f& size)
@@ -25,8 +24,7 @@ void ez::components::graphics::Camera::Update(float dt, systeme::Systeme& system
 	{
 		m_owner->GetTransform() = m_target->GetTransform();
 	}	
-	sf::Vector2f pos = { m_owner->GetTransform().x, m_owner->GetTransform().y };
-	m_view.setCenter(pos);
+	m_view.setCenter(m_owner->GetTransform().m_position);
 }
 
 void ez::components::graphics::Camera::Render(sf::RenderWindow& m_window)

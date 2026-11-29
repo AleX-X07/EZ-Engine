@@ -1,7 +1,10 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <imgui/imgui.h>
+#include <imgui/imgui-SFML.h>
 
 #include <ez/Component.h>
+#include <data/Transform.h>
 
 #include <maths/maths.h>
 
@@ -13,8 +16,8 @@ namespace ez
 	{
 	private:
 		const std::string m_name;
-		maths::TVecteur2<float> m_transform;
-		maths::TVecteur2<float> m_size;
+		data::Transform2D m_transform;
+		//maths::TVecteur2<float> m_size;
 
 		std::vector<Component*> m_components;
 
@@ -32,10 +35,11 @@ namespace ez
 
 		void Update(float dt, systeme::Systeme& m_systeme);
 		void Render(sf::RenderWindow& m_window);
+		void Imgui();
 
 		const std::string& GetName() const;
-		maths::TVecteur2<float>& GetTransform();
-		maths::TVecteur2<float>& GetSize();
+		data::Transform2D& GetTransform();
+		//maths::TVecteur2<float>& GetSize();
 
 		template<typename T, typename... ARGS> T* AddComponent(ARGS... args)
 		{

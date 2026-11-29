@@ -2,14 +2,16 @@
 
 ez::components::physics::BoxCollider::BoxCollider(GameObject* owner) : Rigidbody(owner)
 {
-	m_rect.SetPosition(m_owner->GetTransform());
-	//m_rect.setOrigin(m_owner->GetSize() / 2.0f);
+	m_rect.SetPosition(m_owner->GetTransform().m_position);
+	auto size = m_rect.GetSize();
+	auto scale = m_owner->GetTransform().m_scale;
+	auto n_size = maths::TVecteur2{ size.x * scale.x, size.y * scale.y };
+	m_rect.SetSize(n_size);
 }
 
 void ez::components::physics::BoxCollider::SetSize(maths::TVecteur2<float>& size)
 {
 	m_rect.SetSize(size);
-	//m_rect.SetOrigin(size / 2.f);
 }
 
 maths::Rectangle& ez::components::physics::BoxCollider::GetRectangle()
@@ -33,7 +35,7 @@ bool ez::components::physics::BoxCollider::OnTriggerEnter(GameObject& other)
 
 void ez::components::physics::BoxCollider::Update(float dt, systeme::Systeme& m_systeme)
 {
-	m_rect.SetPosition(m_owner->GetTransform());
+	m_rect.SetPosition(m_owner->GetTransform().m_position);
 }
 
 void ez::components::physics::BoxCollider::Render(sf::RenderWindow& m_window)
