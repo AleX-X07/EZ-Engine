@@ -1,5 +1,8 @@
 #include "ez/GameScene.h"
 
+#include <imgui/imgui.h>
+#include <imgui/imgui-SFML.h>
+
 #include <systeme/Systeme.h>
 #include <ez/components/graphics/renderer.h>
 
@@ -32,7 +35,9 @@ void ez::GameScene::Update(float dt, systeme::Systeme& m_systeme)
 	{
 		for (auto& obj : m_objects)
 		{
+			ImGui::Begin("Inspector");
 			obj->Update(dt, m_systeme);
+			ImGui::End();
 		}
 	}
 }

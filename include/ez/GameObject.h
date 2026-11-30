@@ -39,7 +39,6 @@ namespace ez
 
 		const std::string& GetName() const;
 		data::Transform2D& GetTransform();
-		//maths::TVecteur2<float>& GetSize();
 
 		template<typename T, typename... ARGS> T* AddComponent(ARGS... args)
 		{

@@ -13,6 +13,8 @@ ez::components::graphics::Renderer::Renderer(GameObject* owner) : Component(owne
 
 void ez::components::graphics::Renderer::SetTexture(const std::string& path)
 {
+	m_path = path;
+
 	m_texture = new sf::Texture();
 
 	bool load = m_texture->loadFromFile(path);
@@ -24,6 +26,7 @@ void ez::components::graphics::Renderer::SetTexture(const std::string& path)
 	}
 	else
 	{
+		texture = true;
 		m_rect.setFillColor({ 255,255,255,255 });
 		m_rect.setTexture(m_texture);
 	}
@@ -62,5 +65,45 @@ void ez::components::graphics::Renderer::Update(float dt, systeme::Systeme& m_sy
 
 void ez::components::graphics::Renderer::Render(sf::RenderWindow& m_window)
 {
-	m_window.draw(m_rect);
+	if (visible)
+	{
+		if (!texture)
+		{
+			m_rect.setTexture(nullptr);
+		}
+		m_window.draw(m_rect);
+	}
+}
+
+void ez::components::graphics::Renderer::Imgui()
+{
+
+	if (ImGui::TreeNode("Renderer"))
+	{
+		ImGui::Checkbox("Visibility", &visible);
+		if (m_texture)
+		{
+			ImGui::Checkbox("Texture", &texture);
+			if (texture && !m_path.empty())
+			{
+				SetTexture(m_path);
+			}
+			ImGui::Text("Texture : %s", m_path.c_str());
+		}
+		else
+		{
+			ImGui::TextDisabled("Texture : aucune");
+		}
+
+		ImGui::Checkbox("Color", &color);
+		if (color)
+		{
+			std::uint8_t tab[4] = { m_color.r, m_color.g, m_color.b, m_color.a };
+			ImGui::DragScalarN("Color :", ImGuiDataType_U8, tab, 4, 1.0f);
+			m_color = sf::Color({ tab[0],tab[1], tab[2], tab[3] });
+			m_rect.setFillColor(m_color);
+		}
+
+		ImGui::TreePop();
+	}
 }

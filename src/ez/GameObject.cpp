@@ -88,8 +88,3 @@ data::Transform2D& ez::GameObject::GetTransform()
 {
 	return m_transform;
 }
-//
-//maths::TVecteur2<float>& ez::GameObject::GetSize()
-//{
-//	return m_size;
-//}

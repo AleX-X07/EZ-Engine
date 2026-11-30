@@ -11,6 +11,8 @@ namespace ez::components::physics
 	{
 	private:
 		maths::Rectangle m_rect = maths::Rectangle(maths::TVecteur2<float>({ 1.0f, 1.0f }));
+		maths::TVecteur2<float> m_size = { 1.f, 1.f };
+		sf::RectangleShape debug_rect;
 
 		bool debug = false;
 
@@ -25,8 +27,6 @@ namespace ez::components::physics
 		void SetSize(maths::TVecteur2<float>& size);
 		maths::Rectangle& GetRectangle();
 
-		//void Debug();
-
 		// Need func OnTrigger enter/leave/stay
 		bool OnTriggerEnter(GameObject& other);
 		bool OnTriggerStay(GameObject& other);
@@ -36,5 +36,6 @@ namespace ez::components::physics
 
 		virtual void Update(float dt, systeme::Systeme& m_systeme);
 		virtual void Render(sf::RenderWindow& m_window) override;
+		virtual void Imgui() override;
 	};
 }

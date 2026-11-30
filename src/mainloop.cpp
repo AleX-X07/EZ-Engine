@@ -71,7 +71,8 @@ void MainLoop::Loop()
 			UpdateTime();
 			ImGui::SFML::Update(m_window, delatTime);
 			Update();
-			UpdatePhysics();		m_window.clear();
+			UpdatePhysics();		
+			m_window.clear();
 			Render();
 			ImGui::SFML::Render(m_window);
 			m_window.display();
