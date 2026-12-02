@@ -1,3 +1,4 @@
+#include "vecteur.h"
 #pragma once
 
 namespace maths
@@ -9,6 +10,15 @@ namespace maths
 		for (size_t i = 0; i < n; i++)
 		{
 			m_vec[i] = other.m_vec[i];
+		}
+	}
+
+	template<NumberT T, int n>
+	TVecteur<T, n>::TVecteur(const TMatrix<T, n, 1>& other)
+	{
+		for (size_t i = 0; i < n; i++)
+		{
+			this->m_vec[i] = other[i];
 		}
 	}
 
@@ -40,6 +50,16 @@ namespace maths
 		for (size_t i = 0; i < n; i++)
 		{
 			m_vec[i] = other.m_vec[i];
+		}
+		return *this;
+	}
+
+	template<NumberT T, int n>
+	TVecteur<T, n>& TVecteur<T, n>::operator=(const TMatrix<T, n, 1>& other)
+	{
+		for (size_t i = 0; i < n; i++)
+		{
+			m_vec[i] = other[i];
 		}
 		return *this;
 	}
@@ -170,17 +190,6 @@ namespace maths
 	
 	// Function
 	template<NumberT T, int n>
-	TMatrix<T, n + 1, n + 1> TVecteur<T, n>::VecToMatrix()
-	{
-		TMatrix<T, n + 1, n + 1> res = TMatrix<T, n + 1, n + 1>::Identity();
-		for (size_t i = 0; i < n; i++)
-		{
-			res[n + (n + 1) * i] = m_vec[i];
-		}
-		return res;
-	}
-
-	template<NumberT T, int n>
 	float TVecteur<T, n>::Norm() const 
 	{
 		T val = T();
@@ -213,5 +222,15 @@ namespace maths
 			res += m_vec[i] * other[i];
 		}
 		return res;
-	};
+	}
+	template<NumberT T, int n>
+	TMatrix<T, n, 1> maths::TVecteur<T, n>::ToMatrix() const
+	{
+		TMatrix<T, n, 1> res;
+		for (size_t i = 0; i < n; i++)
+		{
+			res[i] = m_vec[i];
+		}
+		return res;
+	}
 }

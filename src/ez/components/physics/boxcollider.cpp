@@ -2,16 +2,17 @@
 
 ez::components::physics::BoxCollider::BoxCollider(GameObject* owner) : Rigidbody(owner)
 {
+	sf_rect.setSize({ 1.f,1.f });
 }
 
-void ez::components::physics::BoxCollider::SetSize(maths::TVecteur2<float>& size)
+void ez::components::physics::BoxCollider::SetScale(maths::TVecteur2<float>& scale)
 {
-	m_rect.SetSize(size);
+	m_transform.m_scale = scale;
 }
 
-maths::Rectangle& ez::components::physics::BoxCollider::GetRectangle()
+data::Transform2D& ez::components::physics::BoxCollider::GetTransform()
 {
-	return m_rect;
+	return m_transform;
 }
 
 bool ez::components::physics::BoxCollider::OnTriggerEnter(GameObject& other)
@@ -22,22 +23,23 @@ bool ez::components::physics::BoxCollider::OnTriggerEnter(GameObject& other)
 
 void ez::components::physics::BoxCollider::Update(float dt, systeme::Systeme& m_systeme)
 {
-	auto& transform = m_owner->GetTransform();
+	data::Transform2D tr;
 
-	auto n_size = maths::TVecteur2{ m_size.x * transform.m_scale.x, m_size.y* transform.m_scale.y };
+	tr.m_position = m_owner->GetTransform().m_position + m_transform.m_position;
+	tr.m_rotation = m_owner->GetTransform().m_rotation + m_transform.m_rotation;
+	tr.m_scale = { m_owner->GetTransform().m_scale.x * m_transform.m_scale.x,  m_owner->GetTransform().m_scale.y * m_transform.m_scale.y };
 
-	m_rect.SetPosition(m_owner->GetTransform().m_position);
-	m_rect.SetSize(n_size);
+	m_rect.UpdateTransform(tr);
 
 	if (debug)
 	{
-		debug_rect.setFillColor(sf::Color::Transparent);
-		debug_rect.setOutlineColor(sf::Color::Green);
-		debug_rect.setOutlineThickness(2.f);
-		debug_rect.setPosition(m_rect.GetPosition());
-		auto size = m_rect.GetSize();
-		debug_rect.setSize(size);
-		debug_rect.setOrigin(size / 2.f);
+		sf_rect.setFillColor(sf::Color::Transparent);
+		sf_rect.setOutlineColor(sf::Color::Green);
+		sf_rect.setOutlineThickness(2.f);
+		sf_rect.setPosition(tr.m_position);
+		sf_rect.setSize(tr.m_scale);
+		sf_rect.setOrigin(sf_rect.getSize() / 2.f);
+		sf_rect.setRotation(sf::degrees(tr.m_rotation));
 	}
 }
 
@@ -45,7 +47,7 @@ void ez::components::physics::BoxCollider::Render(sf::RenderWindow& m_window)
 {
 	if (debug)
 	{
-		m_window.draw(debug_rect);
+		m_window.draw(sf_rect);
 	}
 }
 
@@ -53,41 +55,37 @@ void ez::components::physics::BoxCollider::Imgui()
 {
 	if (ImGui::TreeNode("BoxCollider"))
 	{
+		ImguiTransform(m_transform);
+		ImGui::Checkbox("Active", &isActive);
+		ImGui::Checkbox("Static", &isStatic);
+		ImGui::Checkbox("Trigger", &isTrigger);
 		ImGui::Checkbox("Debug",&debug);
-		float tab[2] = { m_size.x, m_size.y };
-		if (ImGui::DragFloat2("Size", tab, 0.01f, 0.f, 100.f))
-		{
-			m_size = { tab[0], tab[1] };
-		}
 		ImGui::TreePop();
 	}
 }
 
 bool ez::components::physics::BoxCollider::CheckCollisionAABB(GameObject& other)
 {
-	auto* target_box = other.GetComponent<BoxCollider>();
+	auto* box = other.GetComponent<BoxCollider>();
 
-	if (target_box)
+	if (!isActive || !box)
 	{
-		auto pos_b = target_box->m_rect.GetPosition();
-		auto size_b = target_box->m_rect.GetSize();
-
-		auto m_pos = m_rect.GetPosition();
-		auto m_size = m_rect.GetSize();
-
-		size_b = { std::abs(size_b.x), std::abs(size_b.y) };
-		m_size = { std::abs(m_size.x), std::abs(m_size.y) };
-
-		auto pos_b_x = pos_b.x - size_b.x / 2;
-		auto pos_b_y = pos_b.y - size_b.y / 2;
-
-		auto m_pos_x = m_pos.x - m_size.x / 2;
-		auto m_pos_y = m_pos.y - m_size.y / 2;
-
-		return m_pos_x + m_size.x > pos_b_x &&
-			m_pos_x < pos_b_x + size_b.x &&
-			m_pos_y + m_size.y > pos_b_y &&
-			m_pos_y < pos_b_y + size_b.y;
+		return false;
 	}
-	return false;
+
+	auto& m_transform = m_rect.GetTansform();
+	auto& t_transform = box->m_rect.GetTansform();
+	
+	auto& m_tab = m_rect.GetListeVertices();
+	auto& t_tab = box->m_rect.GetListeVertices();
+
+	bool top_r_l = m_tab[1].x > t_tab[0].x;
+	bool top_l_r = m_tab[0].x < t_tab[1].x;
+
+	bool bottom_r_l = m_tab[3].y > t_tab[0].y;
+	bool bottom_l_r = m_tab[0].y < t_tab[2].y;
+
+	bool res = top_r_l && top_l_r && bottom_r_l && bottom_l_r;
+
+	return res;
 }

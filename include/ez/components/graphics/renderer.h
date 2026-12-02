@@ -5,6 +5,8 @@
 
 #include <maths/maths.h>
 
+#include <data/Transform.h>
+
 namespace ez::components::graphics
 {
 	class Renderer final :
@@ -12,13 +14,15 @@ namespace ez::components::graphics
 	{
 	private:
 		sf::RectangleShape m_rect;
-		maths::TVecteur2<float> m_size = { 1.0f,1.0f };
 		sf::Color m_color;
 
 		sf::Texture* m_texture;
 
 		std::string m_path;
+		
+		data::Transform2D m_transform;
 
+		// Var ImGui
 		bool visible = true;
 		bool texture = false;
 		bool color = false;
@@ -33,6 +37,7 @@ namespace ez::components::graphics
 		const sf::Texture* GetTexture() const;
 		const sf::Color& GetColor() const;
 		const sf::RectangleShape& GetRect() const;
+		data::Transform2D& GetTransform();
 
 		virtual void Update(float dt, systeme::Systeme& m_systeme) override;
 		virtual void Render(sf::RenderWindow& m_window) override;

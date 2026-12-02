@@ -20,3 +20,17 @@ void ez::Component::Render(sf::RenderWindow& m_window)
 void ez::Component::Imgui()
 {
 }
+
+void ez::Component::ImguiTransform(data::Transform2D& transform)
+{
+	if (ImGui::TreeNode("Transform"))
+	{
+		ImGui::DragFloat2("Position", &transform.m_position.x, 1.0f);
+		ImGui::DragFloat2("Scale", &transform.m_scale.x, 1.0f);
+		if (ImGui::DragFloat("Orientation", &transform.m_rotation, 1.0f, 0.0f, 360.0f))
+		{
+			transform.SetRotation(transform.m_rotation);
+		}
+		ImGui::TreePop();
+	}
+}

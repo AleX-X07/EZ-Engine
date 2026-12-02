@@ -29,6 +29,15 @@ ez::GameObject* ez::GameScene::AddObject(const std::string& name)
 	return n_obj;
 }
 
+void ez::GameScene::SortForRender()
+{
+	m_render.clear();
+	for (auto* obj : m_objects)
+	{
+		m_render[obj->GetOrder()].push_back(obj);
+	}
+}
+
 void ez::GameScene::Update(float dt, systeme::Systeme& m_systeme)
 {
 	if (!m_objects.empty())
@@ -38,7 +47,7 @@ void ez::GameScene::Update(float dt, systeme::Systeme& m_systeme)
 			ImGui::Begin("Inspector");
 			obj->Update(dt, m_systeme);
 			ImGui::End();
-		}
+		}	
 	}
 }
 
@@ -46,10 +55,7 @@ void ez::GameScene::Render(sf::RenderWindow& m_window)
 {
 	if (!sort)
 	{
-		for (auto* obj : m_objects)
-		{
-			m_render[obj->GetOrder()].push_back(obj);
-		}
+		SortForRender();
 		sort = true;
 	}
 	for (auto& [order, comps] : m_render)

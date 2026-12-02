@@ -10,13 +10,15 @@ namespace ez::components::physics
 	class BoxCollider final : public Rigidbody
 	{
 	private:
-		maths::Rectangle m_rect = maths::Rectangle(maths::TVecteur2<float>({ 1.0f, 1.0f }));
-		maths::TVecteur2<float> m_size = { 1.f, 1.f };
-		sf::RectangleShape debug_rect;
+		maths::Rectangle<float> m_rect;
+		sf::RectangleShape sf_rect;
+
+		data::Transform2D m_transform;
 
 		bool debug = false;
 
 	public:
+		bool isActive = true;
 		bool isTrigger = false;
 		bool isStatic = false;
 
@@ -24,8 +26,9 @@ namespace ez::components::physics
 		BoxCollider(GameObject* owner);
 		virtual ~BoxCollider() = default;
 
-		void SetSize(maths::TVecteur2<float>& size);
-		maths::Rectangle& GetRectangle();
+		void SetScale(maths::TVecteur2<float>& scale);
+
+		data::Transform2D& GetTransform();
 
 		// Need func OnTrigger enter/leave/stay
 		bool OnTriggerEnter(GameObject& other);
@@ -34,7 +37,7 @@ namespace ez::components::physics
 
 		bool CheckCollisionAABB(GameObject& other);
 
-		virtual void Update(float dt, systeme::Systeme& m_systeme);
+		virtual void Update(float dt, systeme::Systeme& m_systeme) override;
 		virtual void Render(sf::RenderWindow& m_window) override;
 		virtual void Imgui() override;
 	};

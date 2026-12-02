@@ -30,12 +30,12 @@ void ez::physics::PhysicsManager::ResolveCollisionAABB(GameObject& obj, GameObje
 	auto* other_comp = other.GetComponent<ez::components::physics::BoxCollider>();
 
 	auto& m_pos = obj.GetTransform().m_position;
-	auto m_size = obj_comp->GetRectangle().GetSize();
+	auto m_size = obj_comp->GetTransform().m_scale;
 
 	if (obj_comp && other_comp)
 	{
-		auto m_target_pos = other_comp->GetRectangle().GetPosition();
-		auto m_target_size = other_comp->GetRectangle().GetSize();
+		auto m_target_pos = other_comp->GetTransform().m_position;
+		auto m_target_size = other_comp->GetTransform().m_scale;
 
 		auto distX = m_pos.x - m_target_pos.x;
 		auto distY = m_pos.y - m_target_pos.y;

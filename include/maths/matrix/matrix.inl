@@ -256,17 +256,6 @@ namespace maths
 	}
 
 	template<NumberT T, int line, int column>
-	TVecteur<T, line> TMatrix<T,line,column>::MatrixToVec()
-	{
-		TVecteur<T, line> res;
-		for (size_t i = 0; i < line; i++)
-		{
-			res[i] = m_vec[line + (line + 1) * i];
-		}
-		return res;
-	}
-
-	template<NumberT T, int line, int column>
 	T TMatrix<T, line, column>::Det()
 	{
 		static_assert(line == column);

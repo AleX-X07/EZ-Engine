@@ -23,6 +23,8 @@ namespace ez
 
 		GameObject* AddObject(const std::string& name);
 
+		void SortForRender();
+
 		void Update(float dt, systeme::Systeme& m_systeme);
 		void Render(sf::RenderWindow& m_window);
 

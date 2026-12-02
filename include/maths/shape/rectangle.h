@@ -1,23 +1,36 @@
 #pragma once
+#include <vector>
 
 #include <maths/vecteur/vecteur2d.h>
 
+#include <maths/globals.h>
+
+#include <data/Transform.h>
+
 namespace maths
 {
+	template<NumberT T>
 	class Rectangle
 	{
 	private:
-		TVecteur2<float> m_pos;
-		TVecteur2<float> m_size;
+		data::Transform2D m_tranform;
+
+		std::vector<TVecteur2<T>> vertices;
 
 	public:
-		Rectangle(TVecteur2<float> size = {});
+		Rectangle();
 		~Rectangle() = default;
 
-		void SetPosition(TVecteur2<float>& pos);
-		void SetSize(TVecteur2<float>& size);
+		void UpdateTransform(data::Transform2D& transform);
 
-		TVecteur2<float>& GetPosition();
-		TVecteur2<float>& GetSize();
+		std::vector<TVecteur2<T>>& GetListeVertices();
+		data::Transform2D& GetTansform();
+
+	private:
+		void Rotate();
+		void UpdateLocalVertices();
+		void UpdateVertices();
 	};
 }
+
+#include "rectangle.inl"

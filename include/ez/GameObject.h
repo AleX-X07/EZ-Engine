@@ -17,7 +17,6 @@ namespace ez
 	private:
 		const std::string m_name;
 		data::Transform2D m_transform;
-		//maths::TVecteur2<float> m_size;
 
 		std::vector<Component*> m_components;
 
@@ -39,6 +38,7 @@ namespace ez
 
 		const std::string& GetName() const;
 		data::Transform2D& GetTransform();
+		GameScene& GetCurrentScene();
 
 		template<typename T, typename... ARGS> T* AddComponent(ARGS... args)
 		{

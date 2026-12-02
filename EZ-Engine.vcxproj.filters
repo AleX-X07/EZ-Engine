@@ -52,12 +52,6 @@
     <Filter Include="Fichiers d%27en-tête\maths\shape">
       <UniqueIdentifier>{6eba44db-2018-4e01-8ff6-18af929b8595}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers sources\maths">
-      <UniqueIdentifier>{6340911b-c9c0-456d-8be7-3c7aa75e1749}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\maths\shape">
-      <UniqueIdentifier>{6426e8b7-acce-49e7-9676-19d2fef585ce}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers d%27en-tête\systeme">
       <UniqueIdentifier>{82a1d356-7d66-45ea-a5c4-3b43a8ab9943}</UniqueIdentifier>
     </Filter>
@@ -203,9 +197,6 @@
     <ClCompile Include="src\ez\components\physics\Rigidbody.cpp">
       <Filter>Fichiers sources\ez\components\physics</Filter>
     </ClCompile>
-    <ClCompile Include="src\maths\shape\rectangle.cpp">
-      <Filter>Fichiers sources\maths\shape</Filter>
-    </ClCompile>
     <ClCompile Include="src\imgui\imgui.cpp">
       <Filter>Fichiers sources\imgui</Filter>
     </ClCompile>
@@ -237,6 +228,9 @@
     </None>
     <None Include="include\maths\matrix\matrix.inl">
       <Filter>Fichiers d%27en-tête\maths\matrix</Filter>
+    </None>
+    <None Include="include\maths\shape\rectangle.inl">
+      <Filter>Fichiers d%27en-tête\maths\shape</Filter>
     </None>
   </ItemGroup>
 </Project>

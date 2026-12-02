@@ -14,21 +14,18 @@ namespace maths
 	protected:
 		T m_vec[n];
 
-
-	protected:
-		// Function
-		TMatrix<T, n + 1, n + 1> VecToMatrix();
-
 	public:
 		// Constructor - Destructeur
 		TVecteur() = default;
 		TVecteur(const TVecteur<T, n>& other);
+		TVecteur(const TMatrix<T, n, 1>& other);
 		TVecteur(const std::initializer_list<T>& l);
 
 		virtual ~TVecteur();
 
 		// Operator
 		TVecteur<T, n>& operator=(const TVecteur<T, n>& other);
+		TVecteur<T, n>& operator=(const TMatrix<T, n, 1>& other);
 		T& operator[](size_t index);
 		T operator[](size_t index) const;
 
@@ -51,6 +48,8 @@ namespace maths
 		float Norm() const;
 		TVecteur<T, n> Normalize() const;
 		float DotProduct(TVecteur<T, n>& other);
+
+		TMatrix<T, n, 1> ToMatrix() const;
 
 		friend std::ostream& operator<<(std::ostream& os, const TVecteur<T, n>& vec)
 		{

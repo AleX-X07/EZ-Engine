@@ -35,15 +35,15 @@ namespace maths
 		float ky = static_cast<float>(axe_normaliser[1]);
 		float kz = static_cast<float>(axe_normaliser[2]);
 
-		float c = std::cos(rad);
-		float s = std::sin(rad);
-		float t = 1.0f - c;
+		float Cos = std::cos(rad);
+		float Sin = std::sin(rad);
+		float AxisCosCoef = 1.0f - Cos;
 
 		TMatrix<float, 3, 3> R =
 		{
-			{ c + t * kx * kx,       t * kx * ky - s * kz,   t * kx * kz + s * ky },
-			{ t * kx * ky + s * kz,  c + t * ky * ky,        t * ky * kz - s * kx },
-			{ t * kx * kz - s * ky,  t * ky * kz + s * kx,   c + t * kz * kz }
+			{ Cos + AxisCosCoef * kx * kx,       AxisCosCoef * kx * ky - Sin * kz,   AxisCosCoef * kx * kz + Sin * ky },
+			{ AxisCosCoef * kx * ky + Sin * kz,  Cos + AxisCosCoef * ky * ky,        AxisCosCoef * ky * kz - Sin * kx },
+			{ AxisCosCoef * kx * kz - Sin * ky,  AxisCosCoef * ky * kz + Sin * kx,   Cos + AxisCosCoef * kz * kz }
 		};
 
 		TMatrix<float, 3, 1> vec_to_math = { { x },{ y },{ z } };

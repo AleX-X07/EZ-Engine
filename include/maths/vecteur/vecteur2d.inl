@@ -32,6 +32,11 @@ namespace maths
 	}
 
 	template<NumberT T>
+	TVecteur2<T>::TVecteur2(const TMatrix<T, 2, 1>& other) : TVecteur<T, 2>(other), x(this->m_vec[0]), y(this->m_vec[1])
+	{
+	}
+
+	template<NumberT T>
 	TVecteur2<T>::TVecteur2(const sf::Vector2f& other) : TVecteur2<T>()
 	{
 		this->m_vec[0] = other.x;
@@ -43,6 +48,13 @@ namespace maths
 	TVecteur2<T>& TVecteur2<T>::operator=(const TVecteur2<T>& other)
 	{
 		TVecteur<T,2>::operator=(other);
+		return *this;
+	}
+
+	template<NumberT T>
+	TVecteur<T, 2>& TVecteur2<T>::operator=(const TMatrix<T, 2, 1>& other)
+	{
+		TVecteur<T, 2>::operator=(other);
 		return *this;
 	}
 
@@ -133,19 +145,16 @@ namespace maths
 	}
 
 	template<NumberT T>
-	TVecteur2<T>& TVecteur2<T>::Rotate(int angle)
+	TVecteur2<T>& TVecteur2<T>::Rotate(float angle)
 	{
 		auto rad = maths::DegreeToRad(angle);
+		
+		float _x = x;
+		float _y = y;
+		
+		x = x * std::cos(rad) - y * std::sin(rad);
+		y = x * std::sin(rad) + y * std::cos(rad);
 
-		maths::TMatrix<T, 2, 1> vec_to_mat = { { x },{ y } };
-		maths::TMatrix<T, 2, 2> mat_rotate_2d =
-		{
-			{ T(std::cos(rad)), T(-std::sin(rad)) },
-			{ T(std::sin(rad)), T(std::cos(rad)) }
-		};
-		auto res = mat_rotate_2d * vec_to_mat;
-		x = res[0];
-		y = res[1];
 		return *this;
 	}
 }

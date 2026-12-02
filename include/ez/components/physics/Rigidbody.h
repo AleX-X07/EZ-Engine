@@ -10,7 +10,7 @@ namespace ez::components::physics
 	public:
 		maths::TVecteur2<float> Velocity = { 0.0f,0.0f };
 		maths::TVecteur2<float> AngularVelocity = { 0.0f,0.0f };
-		float Mass = 1.0f;
+		float Mass = 0.0f;
 		bool IsDynamic = true;
 
 	public:

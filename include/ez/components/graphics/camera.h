@@ -13,6 +13,8 @@ namespace ez::components::graphics
 		GameObject* m_target;
 		bool haveTarget = false;
 
+		char m_targetBuffer[256] = "";
+
 	public:
 		Camera(GameObject* owner);
 		~Camera() = default;
@@ -22,5 +24,6 @@ namespace ez::components::graphics
 
 		virtual void Update(float dt, systeme::Systeme& systeme) override;
 		virtual void Render(sf::RenderWindow& m_window) override;
+		virtual void Imgui() override;
 	};
 }

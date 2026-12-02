@@ -32,8 +32,6 @@ namespace maths
 		void MultiplyingLineByScalar(size_t k, T lambda);
 		void LinearCombination(size_t k, size_t k2, T lambda);
 
-		TVecteur<T, line> MatrixToVec();
-
 	public:
 
 		// Constructor - Destructor
@@ -71,6 +69,7 @@ namespace maths
 		TMatrix<T, line, column> Inverse();
 		static TMatrix<T, line, column> Identity();
 		TMatrix<T, column, line> Transpose() const;
+		
 
 		friend std::ostream& operator<<(std::ostream& os, const TMatrix<T, line, column>& vec)
 		{

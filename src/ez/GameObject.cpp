@@ -58,8 +58,15 @@ void ez::GameObject::Imgui()
 	{
 		ImGui::DragFloat2("Position", &m_transform.m_position.x, 1.0f);
 		ImGui::DragFloat2("Scale", &m_transform.m_scale.x, 1.0f);
+		if (ImGui::DragFloat("Orientation", &m_transform.m_rotation, 1.0f, 0.0f, 360.0f))
+		{
+			m_transform.SetRotation(m_transform.m_rotation);
+		}
 
-		ImGui::DragInt("Order", &m_order);
+		if (ImGui::DragInt("Order", &m_order))
+		{
+			m_current_scene.SortForRender();
+		}
 
 		if (ImGui::TreeNode("Components"))
 		{
@@ -87,4 +94,9 @@ const std::string& ez::GameObject::GetName() const
 data::Transform2D& ez::GameObject::GetTransform()
 {
 	return m_transform;
+}
+
+ez::GameScene& ez::GameObject::GetCurrentScene()
+{
+	return m_current_scene;
 }

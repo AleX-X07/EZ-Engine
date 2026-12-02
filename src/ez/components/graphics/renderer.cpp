@@ -4,11 +4,8 @@
 
 ez::components::graphics::Renderer::Renderer(GameObject* owner) : Component(owner), m_texture(nullptr), m_color({ 255,255,255,255 })
 {
-	m_rect.setSize(m_size);
-	m_rect.setOrigin(m_size / 2.0f);
-	m_rect.setPosition(m_owner->GetTransform().m_position);
-
 	m_rect.setFillColor(m_color);
+	m_rect.setSize({ 1.0f,1.0f });
 }
 
 void ez::components::graphics::Renderer::SetTexture(const std::string& path)
@@ -53,14 +50,23 @@ const sf::RectangleShape& ez::components::graphics::Renderer::GetRect() const
 	return m_rect;
 }
 
+data::Transform2D& ez::components::graphics::Renderer::GetTransform()
+{
+	return m_transform;
+}
+
 void ez::components::graphics::Renderer::Update(float dt, systeme::Systeme& m_systeme)
 {
-	auto& scale = m_owner->GetTransform().m_scale;
-	sf::Vector2f size = { m_size.x * scale.x, m_size.y * scale.y };
+	data::Transform2D tr;
+	tr.m_position = m_owner->GetTransform().m_position + m_transform.m_position;
+	tr.m_rotation = m_owner->GetTransform().m_rotation + m_transform.m_rotation;
+	tr.m_scale = { m_owner->GetTransform().m_scale.x * m_transform.m_scale.x,  m_owner->GetTransform().m_scale.y * m_transform.m_scale.y };
 
-	m_rect.setPosition(m_owner->GetTransform().m_position);
-	m_rect.setSize(size);
-	m_rect.setOrigin(size / 2.0f);
+	m_rect.setPosition(tr.m_position);
+	m_rect.setScale(tr.m_scale);
+	m_rect.setOrigin(m_rect.getSize() / 2.f);
+
+	m_rect.setRotation(sf::degrees(tr.m_rotation));
 }
 
 void ez::components::graphics::Renderer::Render(sf::RenderWindow& m_window)
@@ -80,26 +86,13 @@ void ez::components::graphics::Renderer::Imgui()
 
 	if (ImGui::TreeNode("Renderer"))
 	{
+		ImguiTransform(m_transform);
 		ImGui::Checkbox("Visibility", &visible);
-		if (m_texture)
-		{
-			ImGui::Checkbox("Texture", &texture);
-			if (texture && !m_path.empty())
-			{
-				SetTexture(m_path);
-			}
-			ImGui::Text("Texture : %s", m_path.c_str());
-		}
-		else
-		{
-			ImGui::TextDisabled("Texture : aucune");
-		}
-
 		ImGui::Checkbox("Color", &color);
 		if (color)
 		{
 			std::uint8_t tab[4] = { m_color.r, m_color.g, m_color.b, m_color.a };
-			ImGui::DragScalarN("Color :", ImGuiDataType_U8, tab, 4, 1.0f);
+			ImGui::DragScalarN("Color", ImGuiDataType_U8, tab, 4, 1.0f);
 			m_color = sf::Color({ tab[0],tab[1], tab[2], tab[3] });
 			m_rect.setFillColor(m_color);
 		}

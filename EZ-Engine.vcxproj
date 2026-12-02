@@ -34,7 +34,6 @@
     <ClCompile Include="src\imgui\imgui_tables.cpp" />
     <ClCompile Include="src\imgui\imgui_widgets.cpp" />
     <ClCompile Include="src\MainLoop.cpp" />
-    <ClCompile Include="src\maths\shape\rectangle.cpp" />
     <ClCompile Include="src\systeme\Input.cpp" />
     <ClCompile Include="src\systeme\Systeme.cpp" />
   </ItemGroup>
@@ -72,6 +71,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="include\maths\matrix\matrix.inl" />
+    <None Include="include\maths\shape\rectangle.inl" />
     <None Include="include\maths\vecteur\vecteur.inl" />
     <None Include="include\maths\vecteur\vecteur2d.inl" />
     <None Include="include\maths\vecteur\vecteur3d.inl" />

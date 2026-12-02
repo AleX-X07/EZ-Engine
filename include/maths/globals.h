@@ -14,4 +14,11 @@ namespace maths
 	{
 		return angle * PI / 180.f;
 	}
+
+	template<NumberT T>
+	struct Vertex
+	{
+		T x;
+		T y;
+	};
 }

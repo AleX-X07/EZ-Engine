@@ -18,10 +18,12 @@ namespace maths
 		TVecteur2(const T& _x, const T& _y);
 		TVecteur2(const TVecteur2<T>& other);
 		TVecteur2(const TVecteur<T,2>& other);
+		TVecteur2(const TMatrix<T,2,1>& other);
 		TVecteur2(const sf::Vector2f& other);
 
 		// Operator
 		TVecteur2<T>& operator=(const TVecteur2<T>& other);
+		TVecteur<T, 2>& operator=(const TMatrix<T, 2, 1>& other);
 		operator sf::Vector2f();
 		operator TVecteur<T, 2>();
 
@@ -42,7 +44,7 @@ namespace maths
 
 		// Function
 		T CrossProduct(const TVecteur2<T>& other);
-		TVecteur2<T>& Rotate(int angle);
+		TVecteur2<T>& Rotate(float angle);
 	};
 }
 
