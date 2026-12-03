@@ -28,14 +28,13 @@ namespace ez::components::physics
 
 		void SetScale(maths::TVecteur2<float>& scale);
 
+		maths::Rectangle<float>& GetShape();
 		data::Transform2D& GetTransform();
 
 		// Need func OnTrigger enter/leave/stay
 		bool OnTriggerEnter(GameObject& other);
 		bool OnTriggerStay(GameObject& other);
 		bool OnTriggerLeave(GameObject& other);
-
-		bool CheckCollisionAABB(GameObject& other);
 
 		virtual void Update(float dt, systeme::Systeme& m_systeme) override;
 		virtual void Render(sf::RenderWindow& m_window) override;

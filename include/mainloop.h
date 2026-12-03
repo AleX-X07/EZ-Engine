@@ -16,7 +16,6 @@ private:
 
 	sf::Clock m_clock;
 	float dt = 0.0f;
-	sf::Time delatTime;
 
 	systeme::Systeme m_systeme;
 	ez::Game& m_game;

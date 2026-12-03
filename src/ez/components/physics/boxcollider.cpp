@@ -10,6 +10,11 @@ void ez::components::physics::BoxCollider::SetScale(maths::TVecteur2<float>& sca
 	m_transform.m_scale = scale;
 }
 
+maths::Rectangle<float>& ez::components::physics::BoxCollider::GetShape()
+{
+	return m_rect;
+}
+
 data::Transform2D& ez::components::physics::BoxCollider::GetTransform()
 {
 	return m_transform;
@@ -25,9 +30,7 @@ void ez::components::physics::BoxCollider::Update(float dt, systeme::Systeme& m_
 {
 	data::Transform2D tr;
 
-	tr.m_position = m_owner->GetTransform().m_position + m_transform.m_position;
-	tr.m_rotation = m_owner->GetTransform().m_rotation + m_transform.m_rotation;
-	tr.m_scale = { m_owner->GetTransform().m_scale.x * m_transform.m_scale.x,  m_owner->GetTransform().m_scale.y * m_transform.m_scale.y };
+	tr = m_owner->GetTransform() + m_transform;
 
 	m_rect.UpdateTransform(tr);
 
@@ -62,30 +65,4 @@ void ez::components::physics::BoxCollider::Imgui()
 		ImGui::Checkbox("Debug",&debug);
 		ImGui::TreePop();
 	}
-}
-
-bool ez::components::physics::BoxCollider::CheckCollisionAABB(GameObject& other)
-{
-	auto* box = other.GetComponent<BoxCollider>();
-
-	if (!isActive || !box)
-	{
-		return false;
-	}
-
-	auto& m_transform = m_rect.GetTansform();
-	auto& t_transform = box->m_rect.GetTansform();
-	
-	auto& m_tab = m_rect.GetListeVertices();
-	auto& t_tab = box->m_rect.GetListeVertices();
-
-	bool top_r_l = m_tab[1].x > t_tab[0].x;
-	bool top_l_r = m_tab[0].x < t_tab[1].x;
-
-	bool bottom_r_l = m_tab[3].y > t_tab[0].y;
-	bool bottom_l_r = m_tab[0].y < t_tab[2].y;
-
-	bool res = top_r_l && top_l_r && bottom_r_l && bottom_l_r;
-
-	return res;
 }

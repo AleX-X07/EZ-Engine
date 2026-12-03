@@ -3,6 +3,41 @@
 #include <ez/components/physics/Rigidbody.h>
 #include <ez/components/physics/BoxCollider.h>
 
+void ez::physics::PhysicsManager::SetScene(ez::GameScene* scene)
+{
+	m_scene = scene;
+	SetObjectWithCollider();
+}
+
+void ez::physics::PhysicsManager::Update(float dt, systeme::Systeme& m_systeme)
+{
+	if (!m_collider.empty())
+	{
+		for (auto& col : m_collider)
+		{
+			auto* box = col->GetComponent<ez::components::physics::BoxCollider>();
+
+			if (!box || box->isStatic)
+			{
+				continue;
+			}
+			
+			for (auto& other : m_collider)
+			{
+				if (col == other)
+				{
+					continue;
+				}
+
+				if (CheckCollisionAABB(*box->GetOwner(), *other))
+				{
+					ResolveCollision(*box->GetOwner(), *other);
+				}
+			}	
+		}
+	}
+}
+
 void ez::physics::PhysicsManager::SetObjectWithCollider()
 {
 	m_collider.clear();
@@ -18,90 +53,127 @@ void ez::physics::PhysicsManager::SetObjectWithCollider()
 	}
 }
 
-void ez::physics::PhysicsManager::SetScene(ez::GameScene* scene)
+bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObject& other)
 {
-	m_scene = scene;
-	SetObjectWithCollider();
-}
+	auto m_box = obj.GetComponent<ez::components::physics::BoxCollider>();
+	auto t_box = other.GetComponent<ez::components::physics::BoxCollider>();
 
-void ez::physics::PhysicsManager::ResolveCollisionAABB(GameObject& obj, GameObject& other)
-{
-	auto* obj_comp = obj.GetComponent<ez::components::physics::BoxCollider>();
-	auto* other_comp = other.GetComponent<ez::components::physics::BoxCollider>();
+	auto m_ver = m_box->GetShape().GetVertices();
+	auto t_ver = t_box->GetShape().GetVertices();
 
-	auto& m_pos = obj.GetTransform().m_position;
-	auto m_size = obj_comp->GetTransform().m_scale;
-
-	if (obj_comp && other_comp)
+	for (auto& e : m_box->GetShape().GetNormales())
 	{
-		auto m_target_pos = other_comp->GetTransform().m_position;
-		auto m_target_size = other_comp->GetTransform().m_scale;
+		float m_max = e.DotProduct(m_ver[0]);
+		float m_min = e.DotProduct(m_ver[0]);
 
-		auto distX = m_pos.x - m_target_pos.x;
-		auto distY = m_pos.y - m_target_pos.y;
+		float t_max = e.DotProduct(t_ver[0]);
+		float t_min = e.DotProduct(t_ver[0]);
 
-		float overlapX = (m_size.x / 2.f) + (m_target_size.x / 2.f) - std::abs(distX);
-		float overlapY = (m_size.y / 2.f) + (m_target_size.y / 2.f) - std::abs(distY);
-
-		if (overlapX <= 0 || overlapY <= 0) return;
-
-		if (overlapX < overlapY)
+		for (auto& v : m_ver)
 		{
-			if (distX > 0)
-			{
-				m_pos.x = m_target_pos.x + (m_target_size.x / 2.f) + (m_size.x / 2.f);
-			}
-			else
-			{
-				m_pos.x = m_target_pos.x - (m_target_size.x / 2.f) - (m_size.x / 2.f);
-			}
+			auto point = e.DotProduct(v);
+			m_max = std::max(m_max, point);
+			m_min = std::min(m_min, point);
+		}
+
+		for (auto& v : t_ver)
+		{
+			auto point = e.DotProduct(v);
+			t_max = std::max(t_max, point);
+			t_min = std::min(t_min, point);
+		}
+
+		if (m_max > t_min && m_min < t_max)
+		{
+			continue;
 		}
 		else
 		{
-			if (distY > 0)
-			{
-				m_pos.y = m_target_pos.y + (m_target_size.y / 2.f) + (m_size.y / 2.f);
-			}
-			else
-			{
-				m_pos.y = m_target_pos.y - (m_target_size.y / 2.f) - (m_size.y / 2.f);
-			}
+			return false;
 		}
 	}
+
+	for (auto& e : t_box->GetShape().GetNormales())
+	{
+		float m_max = e.DotProduct(m_ver[0]);
+		float m_min = e.DotProduct(m_ver[0]);
+
+		float t_max = e.DotProduct(t_ver[0]);
+		float t_min = e.DotProduct(t_ver[0]);
+
+		for (auto& v : m_ver)
+		{
+			auto point = e.DotProduct(v);
+			m_max = std::max(m_max, point);
+			m_min = std::min(m_min, point);
+		}
+
+		for (auto& v : t_ver)
+		{
+			auto point = e.DotProduct(v);
+			t_max = std::max(t_max, point);
+			t_min = std::min(t_min, point);
+		}
+
+		if (m_max > t_min && m_min < t_max)
+		{
+			continue;
+		}
+		else
+		{
+			return false;
+		}
+	}
+
+	return true;
 }
 
-void ez::physics::PhysicsManager::Update(float dt, systeme::Systeme& m_systeme)
+bool ez::physics::PhysicsManager::CheckCollisionAABB(GameObject& obj, GameObject& other)
 {
-	if (!m_collider.empty())
+	auto m_box = obj.GetComponent<ez::components::physics::BoxCollider>();
+	auto t_box = other.GetComponent<ez::components::physics::BoxCollider>();
+
+	if (!m_box || !t_box || !m_box->isActive || !t_box->isActive)
 	{
-		for (auto& col : m_collider)
-		{
-			auto* comp = col->GetComponent<ez::components::physics::Rigidbody>();
-			if (auto* box = dynamic_cast<ez::components::physics::BoxCollider*>(comp))
-			{
-				for (auto& other : m_collider)
-				{
-					if (col == other)
-					{
-						continue;
-					}
-
-					if (box->isStatic)
-					{
-						continue;
-					}
-
-					if (box->CheckCollisionAABB(*other))
-					{
-						auto* o_comp = other->GetComponent<ez::components::physics::BoxCollider>();
-						if (box->isStatic && o_comp->isStatic)
-						{
-							continue;
-						}
-						ResolveCollisionAABB(*box->GetOwner(), *other);
-					}
-				}
-			}
-		}
+		return false;
 	}
+
+	auto& m_tab = m_box->GetShape().GetVertices();
+	auto& t_tab = t_box->GetShape().GetVertices();
+
+	maths::TVecteur2<float> m_min = MinPoint(m_tab);
+	maths::TVecteur2<float> m_max = MaxPoint(m_tab);
+
+	maths::TVecteur2<float> t_min = MinPoint(t_tab);
+	maths::TVecteur2<float> t_max = MaxPoint(t_tab);
+
+	return m_min.x < t_max.x &&
+		m_max.x > t_min.x &&
+		m_min.y < t_max.y &&
+		m_max.y > t_min.y;
+}
+
+bool ez::physics::PhysicsManager::CheckCollisionOBB(GameObject& obj, GameObject& other)
+{
+	return false;
+}
+
+void ez::physics::PhysicsManager::ResolveCollision(GameObject& obj, GameObject& other)
+{
+	//auto* obj_comp = obj.GetComponent<ez::components::physics::BoxCollider>();
+	//auto* other_comp = other.GetComponent<ez::components::physics::BoxCollider>();
+
+	//if (!obj_comp || !other_comp)
+	//{
+	//	return;
+	//}
+
+	//auto obj_pos_comp = obj_comp->GetTransform().m_position;
+	//auto other_pos_comp = other_comp->GetTransform().m_position;
+
+	//auto dist_x = obj_pos_comp.x - other_pos_comp.x;
+	//auto dist_y = obj_pos_comp.y - other_pos_comp.y;
+
+	///*auto overlap_x =
+	//	auto overlap_y = */
 }

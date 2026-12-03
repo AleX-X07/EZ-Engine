@@ -38,7 +38,6 @@ void MainLoop::UpdateTime()
 	sf::Time elasped = m_clock.getElapsedTime();
 	m_clock.restart();
 	dt = elasped.asSeconds();
-	delatTime = sf::seconds(dt);
 }
 
 void MainLoop::Update()
@@ -69,7 +68,7 @@ void MainLoop::Loop()
 		if (focus)
 		{
 			UpdateTime();
-			ImGui::SFML::Update(m_window, delatTime);
+			ImGui::SFML::Update(m_window, sf::seconds(dt));
 			Update();
 			UpdatePhysics();		
 			m_window.clear();

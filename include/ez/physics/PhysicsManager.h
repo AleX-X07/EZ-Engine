@@ -16,13 +16,20 @@ namespace ez::physics
 		PhysicsManager() = default;
 		~PhysicsManager() = default;
 	
-		void SetObjectWithCollider();
-
 		void SetScene(ez::GameScene* scene);
 		
-		// Behaviour collisions
-		void ResolveCollisionAABB(GameObject& obj, GameObject& other);
-
 		void Update(float dt, systeme::Systeme& m_systeme);
+
+	private:
+		void SetObjectWithCollider();
+
+		// Check collisions
+		bool SeparatedAxisTheorem(GameObject& obj, GameObject& other);
+
+		bool CheckCollisionAABB(GameObject& obj, GameObject& other);
+		bool CheckCollisionOBB(GameObject& obj, GameObject& other);
+
+		// Resolve collisions
+		void ResolveCollision(GameObject& obj, GameObject& other);
 	};
 }

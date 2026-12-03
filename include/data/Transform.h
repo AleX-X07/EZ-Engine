@@ -25,6 +25,15 @@ namespace data
 		{
 			m_rotation = angle;
 		}
+
+		Transform2D operator+(const Transform2D& other)
+		{
+			Transform2D tr;
+			tr.m_position = m_position + other.m_position;
+			tr.m_rotation = m_rotation + other.m_rotation;
+			tr.m_scale = { m_scale.x * other.m_scale.x, m_scale.y * other.m_scale.y };
+			return tr;
+		}
 	};
 
 	struct Transform3D final : public Transform

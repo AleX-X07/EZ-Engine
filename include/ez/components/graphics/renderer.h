@@ -29,7 +29,7 @@ namespace ez::components::graphics
 
 	public:
 		Renderer(ez::GameObject* owner);
-		virtual ~Renderer() = default;
+		virtual ~Renderer();
 
 		void SetTexture(const std::string& path);
 		void SetColor(const sf::Color& color);

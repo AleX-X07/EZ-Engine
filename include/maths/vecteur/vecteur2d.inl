@@ -71,11 +71,11 @@ namespace maths
 		return sf::Vector2f(x, y);
 	}
 
-	template<NumberT T>
-	TVecteur2<T> TVecteur2<T>::operator+(const TVecteur2<T>& other)
-	{
-		return TVecteur<T, 2>::operator+(other);
-	}
+	//template<NumberT T>
+	//TVecteur2<T> TVecteur2<T>::operator+(const TVecteur2<T>& other)
+	//{
+	//	return TVecteur<T, 2>::operator+(other);
+	//}
 
 	template<NumberT T>
 	TVecteur2<T>& TVecteur2<T>::operator+=(const TVecteur2<T>& other)

@@ -4,7 +4,9 @@
 #include <cmath>
 #include <type_traits>
 #include <initializer_list>
+
 #include <maths/globals.h>
+#include <maths/matrix/matrix.h>
 
 namespace maths
 {

@@ -1,5 +1,5 @@
 #pragma once
-#include <SFML/Graphics.hpp>
+#include <SFML/System/Vector2.hpp>
 
 #include <maths/vecteur/vecteur.h>
 
@@ -27,7 +27,7 @@ namespace maths
 		operator sf::Vector2f();
 		operator TVecteur<T, 2>();
 
-		TVecteur2<T> operator+(const TVecteur2<T>& other);
+		//TVecteur2<T> operator+(const TVecteur2<T>& other);
 		TVecteur2<T>& operator+=(const TVecteur2<T>& other);
 
 		TVecteur2<T> operator-(const TVecteur2<T>& other);

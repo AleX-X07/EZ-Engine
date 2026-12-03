@@ -8,6 +8,12 @@ ez::components::graphics::Renderer::Renderer(GameObject* owner) : Component(owne
 	m_rect.setSize({ 1.0f,1.0f });
 }
 
+ez::components::graphics::Renderer::~Renderer()
+{
+	delete m_texture;
+	m_texture = nullptr;
+}
+
 void ez::components::graphics::Renderer::SetTexture(const std::string& path)
 {
 	m_path = path;

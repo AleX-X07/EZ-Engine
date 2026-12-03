@@ -1,9 +1,12 @@
 #pragma once
 
-#include <maths/matrix/matrix.h>
+#include <vector>
 
 namespace maths
 {
+	template<typename T>
+	concept NumberT = std::is_integral_v<T> || std::is_floating_point_v<T>;
+
 	constexpr float PI = 3.14159265358979f;
 	
 	constexpr float RadToDegree(float rad)
@@ -14,11 +17,4 @@ namespace maths
 	{
 		return angle * PI / 180.f;
 	}
-
-	template<NumberT T>
-	struct Vertex
-	{
-		T x;
-		T y;
-	};
 }

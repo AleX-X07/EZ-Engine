@@ -6,12 +6,10 @@
 #include <cmath>
 #include <cassert>
 
-namespace maths
-{
+#include <maths/globals.h>
 
-	template<typename T>
-	concept NumberT = std::is_integral_v<T> || std::is_floating_point_v<T>;
-	
+namespace maths
+{	
 	template<NumberT T, int n>
 	class TVecteur;
 
