@@ -82,15 +82,30 @@ maths::TVecteur2<float> ez::physics::PhysicsManager::MinPoint(std::vector<maths:
 	return res;
 }
 
-bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObject& other)
+bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObject& other, CollideData& res)
 {
 	auto m_box = obj.GetComponent<ez::components::physics::BoxCollider2D>();
 	auto t_box = other.GetComponent<ez::components::physics::BoxCollider2D>();
 
-	auto m_ver = m_box->GetShape().GetVertices();
-	auto t_ver = t_box->GetShape().GetVertices();
+	auto& m_ver = m_box->GetShape().GetVertices();
+	auto& t_ver = t_box->GetShape().GetVertices();
 
-	for (auto& e : m_box->GetShape().GetNormales())
+	auto& m_norm = m_box->GetShape().GetNormales();
+	auto& t_norm = t_box->GetShape().GetNormales();
+
+	std::unordered_map<ez::components::physics::BoxCollider2D*,maths::TVecteur2<float>> tab;
+
+	for (size_t i = 0; i < m_norm.size(); i++)
+	{
+		tab[m_box] = m_norm[i];
+	}
+
+	for (size_t i = 0; i < t_norm.size(); i++)
+	{
+		tab[t_box] = t_norm[i];
+	}
+
+	for (auto& [k,e] : tab)
 	{
 		float m_max = e.DotProduct(m_ver[0]);
 		float m_min = e.DotProduct(m_ver[0]);
@@ -114,6 +129,12 @@ bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObje
 
 		if (m_max > t_min && m_min < t_max)
 		{
+			float val = t_max - m_min;
+			if (val < res.depth)
+			{
+				res.target = k;
+				res.normal_collide = &e;
+			}
 			continue;
 		}
 		else
@@ -121,39 +142,6 @@ bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObje
 			return false;
 		}
 	}
-
-	for (auto& e : t_box->GetShape().GetNormales())
-	{
-		float m_max = e.DotProduct(m_ver[0]);
-		float m_min = e.DotProduct(m_ver[0]);
-
-		float t_max = e.DotProduct(t_ver[0]);
-		float t_min = e.DotProduct(t_ver[0]);
-
-		for (auto& v : m_ver)
-		{
-			auto point = e.DotProduct(v);
-			m_max = std::max(m_max, point);
-			m_min = std::min(m_min, point);
-		}
-
-		for (auto& v : t_ver)
-		{
-			auto point = e.DotProduct(v);
-			t_max = std::max(t_max, point);
-			t_min = std::min(t_min, point);
-		}
-
-		if (m_max > t_min && m_min < t_max)
-		{
-			continue;
-		}
-		else
-		{
-			return false;
-		}
-	}
-
 	return true;
 }
 
@@ -184,25 +172,10 @@ bool ez::physics::PhysicsManager::CheckCollisionAABB(GameObject& obj, GameObject
 
 bool ez::physics::PhysicsManager::CheckCollisionOBB(GameObject& obj, GameObject& other)
 {
-	return SeparatedAxisTheorem(obj,other);
+	return SeparatedAxisTheorem(obj,other,data);
 }
 
 void ez::physics::PhysicsManager::ResolveCollision(GameObject& obj, GameObject& other)
 {
-	//auto* obj_comp = obj.GetComponent<ez::components::physics::BoxCollider>();
-	//auto* other_comp = other.GetComponent<ez::components::physics::BoxCollider>();
-
-	//if (!obj_comp || !other_comp)
-	//{
-	//	return;
-	//}
-
-	//auto obj_pos_comp = obj_comp->GetTransform().m_position;
-	//auto other_pos_comp = other_comp->GetTransform().m_position;
-
-	//auto dist_x = obj_pos_comp.x - other_pos_comp.x;
-	//auto dist_y = obj_pos_comp.y - other_pos_comp.y;
-
-	///*auto overlap_x =
-	//	auto overlap_y = */
+	
 }

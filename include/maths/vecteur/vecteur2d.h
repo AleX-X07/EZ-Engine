@@ -19,7 +19,7 @@ namespace maths
 		TVecteur2(const TVecteur2<T>& other);
 		TVecteur2(const TVecteur<T,2>& other);
 		TVecteur2(const TMatrix<T,2,1>& other);
-		TVecteur2(const sf::Vector2f& other);
+		TVecteur2(const sf::Vector2<T>& other);
 
 		// Operator
 		TVecteur2<T>& operator=(const TVecteur2<T>& other);

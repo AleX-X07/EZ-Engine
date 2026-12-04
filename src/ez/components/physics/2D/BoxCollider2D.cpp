@@ -34,13 +34,6 @@ void ez::components::physics::BoxCollider2D::Update(float dt, systeme::Systeme& 
 
 	m_rect.UpdateTransform(tr);
 
-	/*std::cout << m_owner->GetName() << std::endl;
-	for (auto& v : m_rect.GetVertices())
-	{
-		std::cout << v << " ";
-	}
-	std::cout << std::endl;*/
-
 	if (debug)
 	{
 		sf_rect.setFillColor(sf::Color::Transparent);
