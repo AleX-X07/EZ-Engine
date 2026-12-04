@@ -22,6 +22,8 @@ namespace ez::physics
 
 	private:
 		void SetObjectWithCollider();
+		maths::TVecteur2<float> MaxPoint(std::vector<maths::TVecteur2<float>>& tab);
+		maths::TVecteur2<float> MinPoint(std::vector<maths::TVecteur2<float>>& tab);
 
 		// Check collisions
 		bool SeparatedAxisTheorem(GameObject& obj, GameObject& other);

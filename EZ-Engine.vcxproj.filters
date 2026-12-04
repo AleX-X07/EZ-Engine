@@ -70,6 +70,12 @@
     <Filter Include="Fichiers d%27en-tête\data">
       <UniqueIdentifier>{acb1df75-feaa-48e9-b74e-133289b58de1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\ez\components\physics\2D">
+      <UniqueIdentifier>{31c31d22-7a4b-4311-b907-a04fee737c26}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\ez\components\physics\2D">
+      <UniqueIdentifier>{518036f7-3b3a-460a-aa9e-46eeac7de234}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\ez\Game.h">
@@ -86,9 +92,6 @@
     </ClInclude>
     <ClInclude Include="include\ez\components\graphics\Renderer.h">
       <Filter>Fichiers d%27en-tête\ez\components\graphics</Filter>
-    </ClInclude>
-    <ClInclude Include="include\ez\components\physics\BoxCollider.h">
-      <Filter>Fichiers d%27en-tête\ez\components\physics</Filter>
     </ClInclude>
     <ClInclude Include="include\ez\components\graphics\Camera.h">
       <Filter>Fichiers d%27en-tête\ez\components\graphics</Filter>
@@ -113,9 +116,6 @@
     </ClInclude>
     <ClInclude Include="include\maths\globals.h">
       <Filter>Fichiers d%27en-tête\maths</Filter>
-    </ClInclude>
-    <ClInclude Include="include\ez\components\physics\Rigidbody.h">
-      <Filter>Fichiers d%27en-tête\ez\components\physics</Filter>
     </ClInclude>
     <ClInclude Include="include\maths\shape\rectangle.h">
       <Filter>Fichiers d%27en-tête\maths\shape</Filter>
@@ -162,6 +162,12 @@
     <ClInclude Include="include\data\Transform.h">
       <Filter>Fichiers d%27en-tête\data</Filter>
     </ClInclude>
+    <ClInclude Include="include\ez\components\physics\2D\BoxCollider2D.h">
+      <Filter>Fichiers d%27en-tête\ez\components\physics\2D</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ez\components\physics\2D\Rigidbody2D.h">
+      <Filter>Fichiers d%27en-tête\ez\components\physics\2D</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ez\Game.cpp">
@@ -185,17 +191,11 @@
     <ClCompile Include="src\ez\components\graphics\Renderer.cpp">
       <Filter>Fichiers sources\ez\components\graphics</Filter>
     </ClCompile>
-    <ClCompile Include="src\ez\components\physics\BoxCollider.cpp">
-      <Filter>Fichiers sources\ez\components\physics</Filter>
-    </ClCompile>
     <ClCompile Include="src\ez\components\graphics\Camera.cpp">
       <Filter>Fichiers sources\ez\components\graphics</Filter>
     </ClCompile>
     <ClCompile Include="src\MainLoop.cpp">
       <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="src\ez\components\physics\Rigidbody.cpp">
-      <Filter>Fichiers sources\ez\components\physics</Filter>
     </ClCompile>
     <ClCompile Include="src\imgui\imgui.cpp">
       <Filter>Fichiers sources\imgui</Filter>
@@ -214,6 +214,12 @@
     </ClCompile>
     <ClCompile Include="src\ez\physics\PhysicsManager.cpp">
       <Filter>Fichiers sources\ez\physics</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ez\components\physics\2D\BoxCollider2D.cpp">
+      <Filter>Fichiers sources\ez\components\physics\2D</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ez\components\physics\2D\Rigidbody2D.cpp">
+      <Filter>Fichiers sources\ez\components\physics\2D</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

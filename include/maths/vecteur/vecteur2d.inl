@@ -152,8 +152,8 @@ namespace maths
 		float _x = x;
 		float _y = y;
 		
-		x = x * std::cos(rad) - y * std::sin(rad);
-		y = x * std::sin(rad) + y * std::cos(rad);
+		x = _x * std::cos(rad) - _y * std::sin(rad);
+		y = _x * std::sin(rad) + _y * std::cos(rad);
 
 		return *this;
 	}

@@ -79,6 +79,7 @@ ez::GameObject* ez::GameScene::GetObject(const std::string& name)
 			}
 		}
 	}
+	return nullptr;
 }
 
 const std::string& ez::GameScene::GetName() const

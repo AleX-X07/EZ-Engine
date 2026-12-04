@@ -13,35 +13,19 @@ namespace maths
 			edges.push_back(TVecteur2<T>());
 			normales.push_back(TVecteur2<T>());
 		}
-		auto size = m_tranform.m_scale;
-		// top left, top right, bottom right, bottom left  
-		vertices[0] = { -size.x, -size.y };
-		vertices[1] = { size.x, -size.y };
-		vertices[2] = { size.x, size.y };
-		vertices[3] = {-size.x, size.y };
-
-		for (size_t i = 0; i < vertices.size(); i++)
-		{
-			TVecteur2<T> p1 = vertices[i];
-			TVecteur2<T> p2 = vertices[(i + 1) % vertices.size()];
-			TVecteur2<T> edge = p2 - p1;
-			edges[i] = edge;
-			auto val = edge.Normalize();
-			normales[i] = { -val.y,val.x };
-		}
+		UpdateVertices(m_tranform);
 	};
 
 	template<NumberT T>
-	void Rectangle<T>::UpdateTransform(data::Transform2D& other)
-	{	 
-		data::Transform2D tr = m_tranform + other;
+	void Rectangle<T>::UpdateVertices(data::Transform2D& tr)
+	{
 		auto size = tr.m_scale;
 		// top left, top right, bottom right, bottom left  
-		vertices[0] = { -size.x	* 0.5f, -size.y * 0.5f };
+		vertices[0] = { -size.x * 0.5f, -size.y * 0.5f };
 		vertices[1] = { size.x * 0.5f, -size.y * 0.5f };
 		vertices[2] = { size.x * 0.5f, size.y * 0.5f };
 		vertices[3] = { -size.x * 0.5f, size.y * 0.5f };
-		
+
 		for (auto& v : vertices)
 		{
 			v.Rotate(tr.m_rotation);
@@ -55,8 +39,16 @@ namespace maths
 			TVecteur2<T> p2 = vertices[(i + 1) % vertices.size()];
 			TVecteur2<T> edge = p2 - p1;
 			edges[i] = edge;
-			normales[i] = {-edge.y,edge.x};
+			TVecteur2<T> val = edge.Normalize();
+			normales[i] = { val.y,-val.x };
 		}
+	}
+
+	template<NumberT T>
+	void Rectangle<T>::UpdateTransform(data::Transform2D& other)
+	{	 
+		data::Transform2D tr = m_tranform + other;
+		UpdateVertices(tr);
 	}
 
 	template<NumberT T>

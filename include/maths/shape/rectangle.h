@@ -22,6 +22,7 @@ namespace maths
 		Rectangle();
 		~Rectangle() = default;
 
+		void UpdateVertices(data::Transform2D& tr);
 		void UpdateTransform(data::Transform2D& transform);
 
 		std::vector<TVecteur2<T>>& GetVertices();

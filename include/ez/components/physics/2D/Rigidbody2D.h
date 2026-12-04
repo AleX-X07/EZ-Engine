@@ -5,17 +5,17 @@
 
 namespace ez::components::physics
 {
-	class Rigidbody : public Component
+	class Rigidbody2D : public Component
 	{
 	public:
 		maths::TVecteur2<float> Velocity = { 0.0f,0.0f };
-		maths::TVecteur2<float> AngularVelocity = { 0.0f,0.0f };
+		float AngularVelocity = 0.0f;
 		float Mass = 0.0f;
 		bool IsDynamic = true;
 
 	public:
-		Rigidbody(GameObject* owner);
-		virtual ~Rigidbody() = default;
+		Rigidbody2D(GameObject* owner);
+		virtual ~Rigidbody2D() = default;
 
 		virtual void Update(float dt, systeme::Systeme& m_systeme) override;
 	};

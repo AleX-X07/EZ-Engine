@@ -1,7 +1,7 @@
 #include "ez/physics/PhysicsManager.h"
 
-#include <ez/components/physics/Rigidbody.h>
-#include <ez/components/physics/BoxCollider.h>
+#include <ez/components/physics/2D/Rigidbody2D.h>
+#include <ez/components/physics/2D/BoxCollider2D.h>
 
 void ez::physics::PhysicsManager::SetScene(ez::GameScene* scene)
 {
@@ -15,7 +15,7 @@ void ez::physics::PhysicsManager::Update(float dt, systeme::Systeme& m_systeme)
 	{
 		for (auto& col : m_collider)
 		{
-			auto* box = col->GetComponent<ez::components::physics::BoxCollider>();
+			auto* box = col->GetComponent<ez::components::physics::BoxCollider2D>();
 
 			if (!box || box->isStatic)
 			{
@@ -31,7 +31,14 @@ void ez::physics::PhysicsManager::Update(float dt, systeme::Systeme& m_systeme)
 
 				if (CheckCollisionAABB(*box->GetOwner(), *other))
 				{
-					ResolveCollision(*box->GetOwner(), *other);
+					if (CheckCollisionOBB(*box->GetOwner(), *other))
+					{
+						std::cout << "test" << std::endl;
+					}
+				}
+				else
+				{
+					continue;
 				}
 			}	
 		}
@@ -45,7 +52,7 @@ void ez::physics::PhysicsManager::SetObjectWithCollider()
 	{
 		for (auto& obj : m_scene->GetListObject())
 		{
-			if (obj->GetComponent<ez::components::physics::Rigidbody>())
+			if (obj->GetComponent<ez::components::physics::Rigidbody2D>())
 			{
 				m_collider.push_back(obj);
 			}
@@ -53,10 +60,32 @@ void ez::physics::PhysicsManager::SetObjectWithCollider()
 	}
 }
 
+maths::TVecteur2<float> ez::physics::PhysicsManager::MaxPoint(std::vector<maths::TVecteur2<float>>& tab)
+{
+	maths::TVecteur2<float> res = tab[0];
+	for (auto& v : tab)
+	{
+		res.x = std::max(res.x,v.x);
+		res.y = std::max(res.y,v.y);
+	}
+	return res;
+}
+
+maths::TVecteur2<float> ez::physics::PhysicsManager::MinPoint(std::vector<maths::TVecteur2<float>>& tab)
+{
+	maths::TVecteur2<float> res = tab[0];
+	for (auto& v : tab)
+	{
+		res.x = std::min(res.x, v.x);
+		res.y = std::min(res.y, v.y);
+	}
+	return res;
+}
+
 bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObject& other)
 {
-	auto m_box = obj.GetComponent<ez::components::physics::BoxCollider>();
-	auto t_box = other.GetComponent<ez::components::physics::BoxCollider>();
+	auto m_box = obj.GetComponent<ez::components::physics::BoxCollider2D>();
+	auto t_box = other.GetComponent<ez::components::physics::BoxCollider2D>();
 
 	auto m_ver = m_box->GetShape().GetVertices();
 	auto t_ver = t_box->GetShape().GetVertices();
@@ -130,8 +159,8 @@ bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObje
 
 bool ez::physics::PhysicsManager::CheckCollisionAABB(GameObject& obj, GameObject& other)
 {
-	auto m_box = obj.GetComponent<ez::components::physics::BoxCollider>();
-	auto t_box = other.GetComponent<ez::components::physics::BoxCollider>();
+	auto m_box = obj.GetComponent<ez::components::physics::BoxCollider2D>();
+	auto t_box = other.GetComponent<ez::components::physics::BoxCollider2D>();
 
 	if (!m_box || !t_box || !m_box->isActive || !t_box->isActive)
 	{
@@ -155,7 +184,7 @@ bool ez::physics::PhysicsManager::CheckCollisionAABB(GameObject& obj, GameObject
 
 bool ez::physics::PhysicsManager::CheckCollisionOBB(GameObject& obj, GameObject& other)
 {
-	return false;
+	return SeparatedAxisTheorem(obj,other);
 }
 
 void ez::physics::PhysicsManager::ResolveCollision(GameObject& obj, GameObject& other)

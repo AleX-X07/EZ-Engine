@@ -22,8 +22,8 @@
     <ClCompile Include="src\ez\Component.cpp" />
     <ClCompile Include="src\ez\components\graphics\Camera.cpp" />
     <ClCompile Include="src\ez\components\graphics\Renderer.cpp" />
-    <ClCompile Include="src\ez\components\physics\BoxCollider.cpp" />
-    <ClCompile Include="src\ez\components\physics\Rigidbody.cpp" />
+    <ClCompile Include="src\ez\components\physics\2D\BoxCollider2D.cpp" />
+    <ClCompile Include="src\ez\components\physics\2D\Rigidbody2D.cpp" />
     <ClCompile Include="src\ez\Game.cpp" />
     <ClCompile Include="src\ez\GameObject.cpp" />
     <ClCompile Include="src\ez\GameScene.cpp" />
@@ -42,8 +42,8 @@
     <ClInclude Include="include\ez\Component.h" />
     <ClInclude Include="include\ez\components\graphics\Camera.h" />
     <ClInclude Include="include\ez\components\graphics\Renderer.h" />
-    <ClInclude Include="include\ez\components\physics\BoxCollider.h" />
-    <ClInclude Include="include\ez\components\physics\Rigidbody.h" />
+    <ClInclude Include="include\ez\components\physics\2D\BoxCollider2D.h" />
+    <ClInclude Include="include\ez\components\physics\2D\Rigidbody2D.h" />
     <ClInclude Include="include\ez\Game.h" />
     <ClInclude Include="include\ez\GameObject.h" />
     <ClInclude Include="include\ez\GameScene.h" />
