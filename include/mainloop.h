@@ -6,6 +6,8 @@
 #include <ez/Game.h>
 #include <ez/physics/PhysicsManager.h>
 
+#include <ez/rendering/DrawRequest.h>
+
 class GameScene;
 
 class MainLoop

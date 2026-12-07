@@ -5,6 +5,8 @@
 #include <ez/components/physics/2D/Rigidbody2D.h>
 #include <ez/components/physics/2D/BoxCollider2D.h>
 
+#include <ez/rendering/DrawRequest.h>
+
 void ez::physics::PhysicsManager::SetScene(ez::GameScene* scene)
 {
 	m_scene = scene;
@@ -219,6 +221,9 @@ void ez::physics::PhysicsManager::ResolveCollision()
 	// Point inc
 	auto i_a = data.incident->GetShape().GetVertices()[i_index];
 	auto i_b = data.incident->GetShape().GetVertices()[(i_index + 1) % data.incident->GetShape().GetVertices().size()];
+	
+	DrawRequest::AddRequest(3.f, i_a,i_b);
+	DrawRequest::AddRequest(3.f, r_a,r_b);
 	
 	// Normal wall
 	auto norm_wall1 = (r_b - r_a).Normalize();

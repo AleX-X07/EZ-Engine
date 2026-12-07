@@ -42,7 +42,8 @@ void MainLoop::UpdateTime()
 
 void MainLoop::Update()
 {
-	m_game.Update(dt, m_systeme);	
+	m_game.Update(dt, m_systeme);
+	DrawRequest::UpdateRequest(dt);
 }
 
 void MainLoop::UpdatePhysics()
@@ -54,7 +55,8 @@ void MainLoop::UpdatePhysics()
 
 void MainLoop::Render()
 {
-	m_game.Render(m_window);	
+	m_game.Render(m_window);
+	DrawRequest::RenderRequest(m_window);
 }
 
 void MainLoop::Loop()
