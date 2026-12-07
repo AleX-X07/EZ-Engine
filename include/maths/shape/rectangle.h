@@ -29,9 +29,10 @@ namespace maths
 		std::vector<TVecteur2<T>>& GetEdges();
 		std::vector<TVecteur2<T>>& GetNormales();
 		data::Transform2D& GetTansform();
-
-	private:
-		void Rotate();
+		
+		int GetIndexVertices(maths::TVecteur2<float>& vertice);
+		int GetIndexEdges(maths::TVecteur2<float>& edge);
+		int GetIndexNormales(maths::TVecteur2<float>& normal);
 	};
 }
 

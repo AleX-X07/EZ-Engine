@@ -12,6 +12,7 @@ namespace ez::components::physics
 		float AngularVelocity = 0.0f;
 		float Mass = 0.0f;
 		bool IsDynamic = true;
+		data::Transform2D m_transform;
 
 	public:
 		Rigidbody2D(GameObject* owner);

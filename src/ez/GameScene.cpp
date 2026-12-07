@@ -8,7 +8,7 @@
 
 
 
-ez::GameScene::GameScene(const std::string& name) : m_name(name)
+ez::GameScene::GameScene(const std::string& name, sf::RenderWindow& window) : m_name(name), m_window(window)
 {
 }
 
@@ -90,4 +90,9 @@ const std::string& ez::GameScene::GetName() const
 std::vector<ez::GameObject*>& ez::GameScene::GetListObject()
 {
 	return m_objects;
+}
+
+sf::RenderWindow& ez::GameScene::GetWindow()
+{
+	return m_window;
 }

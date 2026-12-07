@@ -16,9 +16,11 @@ namespace ez
 
 		bool sort = false;
 		std::map<int, std::vector<GameObject*>> m_render;
+		
+		sf::RenderWindow& m_window;
 
 	public:
-		GameScene(const std::string& name);
+		GameScene(const std::string& name, sf::RenderWindow& window);
 		~GameScene();
 
 		GameObject* AddObject(const std::string& name);
@@ -31,6 +33,7 @@ namespace ez
 		GameObject* GetObject(const std::string& name);
 		const std::string& GetName() const;
 		std::vector<GameObject*>& GetListObject();
+		sf::RenderWindow& GetWindow();
 	};
 
 }

@@ -1,28 +1,35 @@
 #pragma once
 
+#include <unordered_map>
+#include <limits>
+
+#include <maths/globals.h>
+
 #include <ez/GameScene.h>
 #include <ez/components/physics/2D/BoxCollider2D.h>
 
 #include <systeme/Systeme.h>
 
-#include <unordered_map>
 
 namespace ez::physics
 {
 	struct CollideData
 	{
-		ez::components::physics::BoxCollider2D* target = nullptr;
+		ez::components::physics::BoxCollider2D* reference = nullptr;
+		ez::components::physics::BoxCollider2D* incident = nullptr;
 		maths::TVecteur2<float>* normal_collide;
-		float depth = 0.0f;
+		float depth = std::numeric_limits<float>::max();
 	};
 
 	class PhysicsManager
 	{
 	private:
+		const float m_gravity = 9.80665f;
+		
 		ez::GameScene* m_scene = nullptr;
 
 		std::vector<ez::GameObject*> m_collider;
-
+		
 		CollideData data;
 
 	public:
@@ -45,6 +52,9 @@ namespace ez::physics
 		bool CheckCollisionOBB(GameObject& obj, GameObject& other);
 
 		// Resolve collisions
-		void ResolveCollision(GameObject& obj, GameObject& other);
+		void ResolveCollision();
+		
+		// Physique
+		void Gravity(float dt, GameObject& obj);
 	};
 }

@@ -17,7 +17,7 @@ ez::Game::~Game()
 
 ez::GameScene* ez::Game::AddScene(const std::string& name)
 {
-	GameScene* newScene = new GameScene(name);
+	GameScene* newScene = new GameScene(name,m_window);
 	myScenes.push_back(newScene);
 	SetCurrentScene(name);
 	return newScene;

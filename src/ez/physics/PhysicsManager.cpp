@@ -1,5 +1,7 @@
 #include "ez/physics/PhysicsManager.h"
 
+#include <limits>
+
 #include <ez/components/physics/2D/Rigidbody2D.h>
 #include <ez/components/physics/2D/BoxCollider2D.h>
 
@@ -16,7 +18,9 @@ void ez::physics::PhysicsManager::Update(float dt, systeme::Systeme& m_systeme)
 		for (auto& col : m_collider)
 		{
 			auto* box = col->GetComponent<ez::components::physics::BoxCollider2D>();
-
+			
+			Gravity(dt, *col);
+			
 			if (!box || box->isStatic)
 			{
 				continue;
@@ -34,6 +38,7 @@ void ez::physics::PhysicsManager::Update(float dt, systeme::Systeme& m_systeme)
 					if (CheckCollisionOBB(*box->GetOwner(), *other))
 					{
 						std::cout << "test" << std::endl;
+						ResolveCollision();
 					}
 				}
 				else
@@ -132,7 +137,16 @@ bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObje
 			float val = t_max - m_min;
 			if (val < res.depth)
 			{
-				res.target = k;
+				res.reference = k;
+				res.depth = val;
+				if (k != m_box) 
+				{
+					res.incident = m_box;
+				}
+				else 
+				{
+					res.incident = t_box;
+				}
 				res.normal_collide = &e;
 			}
 			continue;
@@ -175,7 +189,109 @@ bool ez::physics::PhysicsManager::CheckCollisionOBB(GameObject& obj, GameObject&
 	return SeparatedAxisTheorem(obj,other,data);
 }
 
-void ez::physics::PhysicsManager::ResolveCollision(GameObject& obj, GameObject& other)
+void ez::physics::PhysicsManager::ResolveCollision()
 {
+	maths::TVecteur2<float>* normal = nullptr;
+	float dot = std::numeric_limits<float>::max();
+	for (auto& norm : data.incident->GetShape().GetNormales())
+	{
+		auto temp = data.normal_collide->DotProduct(norm);
+		if (temp < dot)
+		{
+			dot = temp;
+			normal = &norm;
+		}
+	}
 	
+	if (!normal)
+	{
+		return;
+	}
+	
+	// Index point using normal
+	int r_index = data.reference->GetShape().GetIndexNormales(*data.normal_collide);
+	int i_index = data.incident->GetShape().GetIndexNormales(*normal);
+	
+	// Point ref
+	auto r_a = data.reference->GetShape().GetVertices()[r_index];
+	auto r_b = data.reference->GetShape().GetVertices()[(r_index + 1) % data.reference->GetShape().GetVertices().size()];
+	
+	// Point inc
+	auto i_a = data.incident->GetShape().GetVertices()[i_index];
+	auto i_b = data.incident->GetShape().GetVertices()[(i_index + 1) % data.incident->GetShape().GetVertices().size()];
+	
+	// Normal wall
+	auto norm_wall1 = (r_b - r_a).Normalize();
+	auto norm_wall2 = (r_a - r_b).Normalize();
+	
+	// Wall 1 
+	auto vec_1_wall1 = (i_a - r_a);
+	auto vec_2_wall1 = (i_b - r_a);
+	
+	// Positif, à droite du wall1
+	float dot1_wall1 = vec_1_wall1.DotProduct(norm_wall1);
+	float dot2_wall1 = vec_2_wall1.DotProduct(norm_wall1);
+	
+	float t = dot1_wall1 / (dot1_wall1 - dot2_wall1);
+	
+	// Wall 2
+	auto vec_1_wall2 = (i_a - r_b);
+	auto vec_2_wall2 = (i_b - r_b);
+	
+	// Positif, à droite du wall1
+	float dot1_wall2 = vec_1_wall2.DotProduct(norm_wall2);
+	float dot2_wall2 = vec_2_wall2.DotProduct(norm_wall2);
+	
+	float t2 = dot1_wall2 / (dot1_wall2 - dot2_wall2);
+	
+	maths::TVecteur2<float> ClippedVertices[2] = {{0.0f, 0.0f}, {0.0f, 0.0f}};
+	
+	if (dot1_wall1 > 0.0f && dot2_wall1 > 0.0f && dot1_wall2 > 0.0f && dot2_wall2 > 0.0f)
+	{
+		return;
+	}
+	
+	if (dot1_wall1 > 0.0f)
+	{
+		ClippedVertices[0] = i_a + t * (i_b - i_a);
+	}
+	
+	if (dot2_wall1 > 0.0f)
+	{
+		ClippedVertices[1] = i_b + t * (i_b - i_a);
+	}
+	
+	if (dot1_wall2 > 0.0f)
+	{
+		ClippedVertices[0] = i_a + t2 * (i_b - i_a);
+	}
+	if (dot2_wall2 > 0.0f)
+	{
+		ClippedVertices[1] = i_b + t2 * (i_b - i_a);
+	}
+	
+	// Axe incident
+	std::vector<maths::TVecteur2<float>> contacts_points;
+	maths::TVecteur2<float> tab[2] = {ClippedVertices[0].Norm() > 0 ? ClippedVertices[0] : i_a,ClippedVertices[1].Norm() > 0 ? ClippedVertices[1] : i_b};
+	for (auto& p : tab)
+	{
+		float val = data.normal_collide->DotProduct(p);
+		if (val < 0.0f)
+		{
+			contacts_points.push_back(p);
+		}
+	}
+}
+
+void ez::physics::PhysicsManager::Gravity(float dt, GameObject& obj)
+{
+	auto rig = obj.GetComponent<ez::components::physics::Rigidbody2D>();
+	if (rig)
+	{
+		if (rig->Mass > 0.0f)
+		{
+			rig->Velocity.y += m_gravity * dt;
+			rig->GetOwner()->GetTransform().m_position.y += rig->Velocity.y * dt; 
+		}
+	}
 }

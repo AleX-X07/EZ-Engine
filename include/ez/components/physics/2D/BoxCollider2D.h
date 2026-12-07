@@ -13,8 +13,6 @@ namespace ez::components::physics
 		maths::Rectangle<float> m_rect;
 		sf::RectangleShape sf_rect;
 
-		data::Transform2D m_transform;
-
 		bool debug = false;
 
 	public:

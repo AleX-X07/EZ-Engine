@@ -1,6 +1,7 @@
+#pragma once
+
 #include <data/Transform.h>
 #include "rectangle.h"
-#pragma once
 
 namespace maths
 {
@@ -73,5 +74,50 @@ namespace maths
 	data::Transform2D& Rectangle<T>::GetTansform()
 	{
 		return m_tranform;
+	}
+
+	template <NumberT T>
+	int Rectangle<T>::GetIndexVertices(maths::TVecteur2<float>& vertice)
+	{
+		int index = -1;
+		for (auto& v : vertice)
+		{
+			if (v == vertice)
+			{
+				break;
+			}
+			index++;
+		}
+		return index;
+	}
+
+	template <NumberT T>
+	int Rectangle<T>::GetIndexEdges(maths::TVecteur2<float>& edge)
+	{
+		int index = -1;
+		for (auto& e : edges)
+		{
+			if (e == edge)
+			{
+				break;
+			}
+			index++;
+		}
+		return index;
+	}
+
+	template <NumberT T>
+	int Rectangle<T>::GetIndexNormales(maths::TVecteur2<float>& normal)
+	{
+		int index = -1;
+		for (auto& n : normales)
+		{
+			if (n == normal)
+			{
+				break;
+			}
+			index++;
+		}
+		return index;
 	}
 }

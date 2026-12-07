@@ -25,27 +25,20 @@ namespace maths
 		TVecteur2<T>& operator=(const TVecteur2<T>& other);
 		TVecteur<T, 2>& operator=(const TMatrix<T, 2, 1>& other);
 		operator sf::Vector2f();
-		operator TVecteur<T, 2>();
-
-		//TVecteur2<T> operator+(const TVecteur2<T>& other);
-		TVecteur2<T>& operator+=(const TVecteur2<T>& other);
-
-		TVecteur2<T> operator-(const TVecteur2<T>& other);
-		TVecteur2<T>& operator-=(const TVecteur2<T>& other);
-
-		TVecteur2<T> operator*(const T& other);
-		TVecteur2<T>& operator*=(const T& other);
-
-		TVecteur2<T> operator/(const T& other);
-		TVecteur2<T>& operator/=(const T& other);
-
-		bool operator==(const TVecteur2<T>& other);
-		bool operator!=(const TVecteur2<T>& other);
-
+		
 		// Function
 		T CrossProduct(const TVecteur2<T>& other);
 		TVecteur2<T>& Rotate(float angle);
 	};
 }
+
+// template<maths::NumberT T>
+// maths::TVecteur2<float> operator*(const T& other, const maths::TVecteur2<T>& _other);
+
+// template <maths::NumberT T>
+// maths::TVecteur2<float> operator*(const T& other, maths::TVecteur2<T>& _other)
+// {
+// 	return _other * other;
+// }
 
 #include <maths/vecteur/vecteur2d.inl>

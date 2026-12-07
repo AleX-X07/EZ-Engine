@@ -59,80 +59,9 @@ namespace maths
 	}
 
 	template<NumberT T>
-	TVecteur2<T>::operator TVecteur<T, 2>()
-	{
-		TVecteur<T, 2> res = { x,y };
-		return res;
-	}
-
-	template<NumberT T>
 	TVecteur2<T>::operator sf::Vector2f()
 	{
 		return sf::Vector2f(x, y);
-	}
-
-	//template<NumberT T>
-	//TVecteur2<T> TVecteur2<T>::operator+(const TVecteur2<T>& other)
-	//{
-	//	return TVecteur<T, 2>::operator+(other);
-	//}
-
-	template<NumberT T>
-	TVecteur2<T>& TVecteur2<T>::operator+=(const TVecteur2<T>& other)
-	{
-		TVecteur<T, 2>::operator+=(other);
-		return *this;
-	}
-
-	template<NumberT T>
-	TVecteur2<T> TVecteur2<T>::operator-(const TVecteur2<T>& other)
-	{
-		return TVecteur<T, 2>::operator-(other);
-	}
-
-	template<NumberT T>
-	TVecteur2<T>& TVecteur2<T>::operator-=(const TVecteur2<T>& other)
-	{
-		TVecteur<T, 2>::operator-=(other);
-		return *this;
-	}
-
-	template<NumberT T>
-	TVecteur2<T> TVecteur2<T>::operator*(const T& other)
-	{
-		return TVecteur<T, 2>::operator*(other);
-	}
-
-	template<NumberT T>
-	TVecteur2<T>& TVecteur2<T>::operator*=(const T& other)
-	{
-		TVecteur<T, 2>::operator*=(other);
-		return *this;
-	}
-
-	template<NumberT T>
-	TVecteur2<T> TVecteur2<T>::operator/(const T& other)
-	{
-		return TVecteur<T, 2>::operator/(other);
-	}
-
-	template<NumberT T>
-	TVecteur2<T>& TVecteur2<T>::operator/=(const T& other)
-	{
-		TVecteur<T, 2>::operator/=(other);
-		return *this;
-	}
-
-	template<NumberT T>
-	bool TVecteur2<T>::operator==(const TVecteur2<T>& other)
-	{
-		return TVecteur<T, 2>::operator==(other);
-	}
-
-	template<NumberT T>
-	bool TVecteur2<T>::operator!=(const TVecteur2<T>& other)
-	{
-		return TVecteur<T, 2>::operator!=(other);
 	}
 
 	// Function

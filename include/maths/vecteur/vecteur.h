@@ -37,7 +37,7 @@ namespace maths
 		TVecteur<T, n> operator-(const TVecteur<T, n>& other);
 		TVecteur<T, n>& operator-=(const TVecteur<T, n>& other);
 
-		TVecteur<T, n> operator*(const T& other);
+		TVecteur<T, n> operator*(const T& other) const;
 		TVecteur<T, n>& operator*=(const T& other);
 
 		TVecteur<T, n> operator/(const T& other);
@@ -69,6 +69,9 @@ namespace maths
 			return os;
 		}
 	};
+	
+	template<NumberT T, int n>
+	TVecteur<T,n> operator*(const T& other, const TVecteur<T,n>& vec);
 }
 
 #include <maths/vecteur/vecteur.inl>

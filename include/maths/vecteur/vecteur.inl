@@ -46,14 +46,14 @@ namespace maths
 		{
 			return *this;
 		}
-
+	
 		for (size_t i = 0; i < n; i++)
 		{
 			m_vec[i] = other.m_vec[i];
 		}
 		return *this;
 	}
-
+	
 	template<NumberT T, int n>
 	TVecteur<T, n>& TVecteur<T, n>::operator=(const TMatrix<T, n, 1>& other)
 	{
@@ -107,7 +107,7 @@ namespace maths
 		}
 		return res;
 	}
-
+	
 	template<NumberT T, int n>
 	TVecteur<T, n>& TVecteur<T, n>::operator-=(const TVecteur<T, n>& other)
 	{
@@ -119,7 +119,7 @@ namespace maths
 	}
 
 	template<NumberT T, int n>
-	TVecteur<T, n> TVecteur<T, n>::operator*(const T& other)
+	TVecteur<T, n> TVecteur<T, n>::operator*(const T& other) const
 	{
 		TVecteur<T, n> res;
 		for (size_t i = 0; i < n; i++)
@@ -232,5 +232,11 @@ namespace maths
 			res[i] = m_vec[i];
 		}
 		return res;
+	}
+
+	template <NumberT T, int n>
+	TVecteur<T, n> operator*(const T& other, const TVecteur<T, n>& vec)
+	{
+		return vec * other;
 	}
 }
