@@ -84,11 +84,10 @@ namespace maths
 		{
 			if (v == vertice)
 			{
-				break;
+				index++;
 			}
-			index++;
 		}
-		return index;
+		return -1;
 	}
 
 	template <NumberT T>
@@ -97,13 +96,13 @@ namespace maths
 		int index = -1;
 		for (auto& e : edges)
 		{
+			index++;
 			if (e == edge)
 			{
-				break;
+				return index;
 			}
-			index++;
 		}
-		return index;
+		return -1;
 	}
 
 	template <NumberT T>
@@ -112,12 +111,12 @@ namespace maths
 		int index = -1;
 		for (auto& n : normales)
 		{
+			index++;
 			if (n == normal)
 			{
-				break;
+				return index;
 			}
-			index++;
 		}
-		return index;
+		return -1;
 	}
 }

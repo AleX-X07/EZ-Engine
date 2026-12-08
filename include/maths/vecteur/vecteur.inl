@@ -25,11 +25,12 @@ namespace maths
 	template<NumberT T, int n>
 	TVecteur<T, n>::TVecteur(const std::initializer_list<T>& l)
 	{
+		assert(l.size() > n);
 		int cptr = 0;
 		for (auto& Elem : l)
 		{
 			m_vec[cptr] = Elem;
-			cptr++;
+			cptr++;	
 		}
 	}
 

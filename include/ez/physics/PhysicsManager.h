@@ -1,6 +1,5 @@
 #pragma once
 
-#include <unordered_map>
 #include <limits>
 
 #include <maths/globals.h>
@@ -17,8 +16,15 @@ namespace ez::physics
 	{
 		ez::components::physics::BoxCollider2D* reference = nullptr;
 		ez::components::physics::BoxCollider2D* incident = nullptr;
-		maths::TVecteur2<float>* normal_collide;
+		maths::TVecteur2<float>* normal_collide = nullptr;
 		float depth = std::numeric_limits<float>::max();
+		void Reset()
+		{
+			reference = nullptr;
+			incident = nullptr;
+			normal_collide = nullptr;
+			depth = std::numeric_limits<float>::max();
+		}
 	};
 
 	class PhysicsManager

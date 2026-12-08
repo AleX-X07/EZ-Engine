@@ -1,7 +1,7 @@
 ﻿#include "ez/rendering/DrawRequest.h"
 
 std::vector<DrawRequest::DataTime> DrawRequest::verticesTime;
-std::vector<sf::Vertex> DrawRequest::vertices;
+std::vector<sf::RectangleShape> DrawRequest::vertices;
 
 std::vector<DrawRequest::DataTime> DrawRequest::edgesTime;
 std::vector<std::array<sf::Vertex, 2>> DrawRequest::edges;
@@ -19,12 +19,16 @@ void DrawRequest::RenderRequest(sf::RenderWindow& window)
 }
 
 void DrawRequest::AddRequest(float _time, maths::TVecteur2<float>& points,
-    sf::Color color)
+    sf::Color color, int size)
 {
     DataTime data;
     data.time = _time;
     
-    vertices.push_back(sf::Vertex{{points.x,points.y}, color});
+    sf::RectangleShape rect(sf::Vector2f(size, size));
+    rect.setPosition(points);
+    
+    vertices.push_back(rect);
+    verticesTime.push_back(data);
 }
 
 void DrawRequest::AddRequest(float _time, maths::TVecteur2<float>& points_1,
@@ -43,7 +47,7 @@ void DrawRequest::AddRequest(float _time, maths::TVecteur2<float>& points_1,
     edgesTime.push_back(data);
 }
 
-void DrawRequest::Update(std::vector<sf::Vertex>& tab, std::vector<DataTime>& time, float dt)
+void DrawRequest::Update(std::vector<sf::RectangleShape>& tab, std::vector<DataTime>& time, float dt)
 {
     std::vector<size_t> trash;
     if (!tab.empty() && !time.empty())
@@ -57,15 +61,7 @@ void DrawRequest::Update(std::vector<sf::Vertex>& tab, std::vector<DataTime>& ti
             }
         }
     }
-    if (!trash.empty())
-    {
-        for (auto& i : trash)
-        {
-            time.erase(time.begin() + i);
-            tab.erase(tab.begin() + i);
-        }
-        trash.clear();
-    }
+    ClearTrash(trash,tab,time);
 }
 
 void DrawRequest::Update(std::vector<std::array<sf::Vertex, 2>>& tab, std::vector<DataTime>& time, float dt)
@@ -82,22 +78,14 @@ void DrawRequest::Update(std::vector<std::array<sf::Vertex, 2>>& tab, std::vecto
             }
         }
     }
-    if (!trash.empty())
-    {
-        for (auto& i : trash)
-        {
-            time.erase(time.begin() + i);
-            tab.erase(tab.begin() + i);
-        }
-        trash.clear();
-    }
+   ClearTrash(trash,tab,time);
 }
 
-void DrawRequest::Render(sf::RenderWindow& window, std::vector<sf::Vertex>& tab)
+void DrawRequest::Render(sf::RenderWindow& window, std::vector<sf::RectangleShape>& tab)
 {
     for (auto& v : vertices)
     {
-        window.draw(&v, 1, sf::PrimitiveType::Points);
+        window.draw(v);
     }
 }
 
@@ -106,5 +94,48 @@ void DrawRequest::Render(sf::RenderWindow& window, std::vector<std::array<sf::Ve
     for (auto& e : edges)
     {
         window.draw(e.data(), 2, sf::PrimitiveType::Lines);
+    }
+}
+
+void DrawRequest::ClearTrash(std::vector<size_t>& _trash, std::vector<sf::RectangleShape>& _tab, std::vector<DataTime>& _time)
+{
+    if (!_trash.empty())
+    {
+        for (auto& i : _trash)
+        {
+            _time.erase(_time.begin() + i);                
+            _tab.erase(_tab.begin() + i);
+            for (auto& y : _trash)
+            {
+                y--;
+                if (y < 0)
+                {
+                    y = 0;
+                }
+            }
+        }
+        _trash.clear();
+    }
+}
+
+void DrawRequest::ClearTrash(std::vector<size_t>& _trash, std::vector<std::array<sf::Vertex, 2>>& _tab,
+    std::vector<DataTime>& _time)
+{
+    if (!_trash.empty())
+    {
+        for (auto& i : _trash)
+        {
+            _time.erase(_time.begin() + i);                
+            _tab.erase(_tab.begin() + i);
+            for (auto& y : _trash)
+            {
+                y--;
+                if (y < 0)
+                {
+                    y = 0;
+                }
+            }
+        }
+        _trash.clear();
     }
 }

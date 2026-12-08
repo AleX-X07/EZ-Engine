@@ -1,6 +1,7 @@
 #include "ez/physics/PhysicsManager.h"
 
 #include <limits>
+#include <map>
 
 #include <ez/components/physics/2D/Rigidbody2D.h>
 #include <ez/components/physics/2D/BoxCollider2D.h>
@@ -91,52 +92,77 @@ maths::TVecteur2<float> ez::physics::PhysicsManager::MinPoint(std::vector<maths:
 
 bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObject& other, CollideData& res)
 {
+	data.Reset();
 	auto m_box = obj.GetComponent<ez::components::physics::BoxCollider2D>();
 	auto t_box = other.GetComponent<ez::components::physics::BoxCollider2D>();
 
 	auto& m_ver = m_box->GetShape().GetVertices();
 	auto& t_ver = t_box->GetShape().GetVertices();
-
+	
 	auto& m_norm = m_box->GetShape().GetNormales();
 	auto& t_norm = t_box->GetShape().GetNormales();
 
-	std::unordered_map<ez::components::physics::BoxCollider2D*,maths::TVecteur2<float>> tab;
+	std::unordered_multimap<ez::components::physics::BoxCollider2D*,maths::TVecteur2<float>*> tab;
 
 	for (size_t i = 0; i < m_norm.size(); i++)
 	{
-		tab[m_box] = m_norm[i];
+		tab.emplace(m_box, &m_norm[i]);
 	}
 
 	for (size_t i = 0; i < t_norm.size(); i++)
 	{
-		tab[t_box] = t_norm[i];
+		tab.emplace(t_box, &t_norm[i]);
 	}
-
-	for (auto& [k,e] : tab)
+	
+	for (auto& [k,n] : tab)
 	{
-		float m_max = e.DotProduct(m_ver[0]);
-		float m_min = e.DotProduct(m_ver[0]);
+		float m_max = n->DotProduct(m_ver[0]);
+		float m_min = n->DotProduct(m_ver[0]);
+		
+		float t_max = n->DotProduct(t_ver[0]);
+		float t_min = n->DotProduct(t_ver[0]);
 
-		float t_max = e.DotProduct(t_ver[0]);
-		float t_min = e.DotProduct(t_ver[0]);
-
-		for (auto& v : m_ver)
+		for (auto& e : m_ver)
 		{
-			auto point = e.DotProduct(v);
+			auto point = n->DotProduct(e);
 			m_max = std::max(m_max, point);
 			m_min = std::min(m_min, point);
 		}
 
-		for (auto& v : t_ver)
+		for (auto& e : t_ver)
 		{
-			auto point = e.DotProduct(v);
+			auto point = n->DotProduct(e);
 			t_max = std::max(t_max, point);
 			t_min = std::min(t_min, point);
 		}
 
 		if (m_max > t_min && m_min < t_max)
 		{
-			float val = t_max - m_min;
+			maths::TVecteur2<float> vec;
+			auto tr = m_box->GetOwner()->GetTransform().m_position + m_box->m_transform.m_position; 
+			auto tr2 = t_box->GetOwner()->GetTransform().m_position + t_box->m_transform.m_position;
+			if (k != m_box)
+			{
+				vec = (tr - tr2);
+			}
+			else
+			{
+				vec = (tr2 - tr);
+			}
+			
+			int index = k->GetShape().GetIndexNormales(*n);
+			auto& temp_norm = k->GetShape().GetNormales();
+			maths::TVecteur2<float>* true_res = nullptr;
+			if (vec.DotProduct(*n) < 0.0f)
+			{
+				true_res = &temp_norm[(index + 2) % temp_norm.size()];
+			}
+			else
+			{
+				true_res = n;
+			}
+			
+			float val = std::min(m_max, t_max) - std::max(m_min, t_min);
 			if (val < res.depth)
 			{
 				res.reference = k;
@@ -149,7 +175,8 @@ bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObje
 				{
 					res.incident = t_box;
 				}
-				res.normal_collide = &e;
+				res.normal_collide = true_res;
+				
 			}
 			continue;
 		}
@@ -195,6 +222,7 @@ void ez::physics::PhysicsManager::ResolveCollision()
 {
 	maths::TVecteur2<float>* normal = nullptr;
 	float dot = std::numeric_limits<float>::max();
+	auto& test = data.incident->GetShape().GetVertices();
 	for (auto& norm : data.incident->GetShape().GetNormales())
 	{
 		auto temp = data.normal_collide->DotProduct(norm);
@@ -222,12 +250,13 @@ void ez::physics::PhysicsManager::ResolveCollision()
 	auto i_a = data.incident->GetShape().GetVertices()[i_index];
 	auto i_b = data.incident->GetShape().GetVertices()[(i_index + 1) % data.incident->GetShape().GetVertices().size()];
 	
-	DrawRequest::AddRequest(3.f, i_a,i_b);
-	DrawRequest::AddRequest(3.f, r_a,r_b);
+	// Draw resquest
+	// DrawRequest::AddRequest(3.f, i_a,i_b);
+	// DrawRequest::AddRequest(3.f, r_a,r_b);
 	
 	// Normal wall
-	auto norm_wall1 = (r_b - r_a).Normalize();
-	auto norm_wall2 = (r_a - r_b).Normalize();
+	auto norm_wall1 = (r_a - r_b).Normalize();
+	auto norm_wall2 = (r_b - r_a).Normalize();
 	
 	// Wall 1 
 	auto vec_1_wall1 = (i_a - r_a);
@@ -249,7 +278,7 @@ void ez::physics::PhysicsManager::ResolveCollision()
 	
 	float t2 = dot1_wall2 / (dot1_wall2 - dot2_wall2);
 	
-	maths::TVecteur2<float> ClippedVertices[2] = {{0.0f, 0.0f}, {0.0f, 0.0f}};
+	maths::TVecteur2<float> ClippedVertices[2] = {i_a, i_b};
 	
 	if (dot1_wall1 > 0.0f && dot2_wall1 > 0.0f && dot1_wall2 > 0.0f && dot2_wall2 > 0.0f)
 	{
@@ -263,7 +292,7 @@ void ez::physics::PhysicsManager::ResolveCollision()
 	
 	if (dot2_wall1 > 0.0f)
 	{
-		ClippedVertices[1] = i_b + t * (i_b - i_a);
+		ClippedVertices[1] = i_a + t * (i_b - i_a);
 	}
 	
 	if (dot1_wall2 > 0.0f)
@@ -272,20 +301,25 @@ void ez::physics::PhysicsManager::ResolveCollision()
 	}
 	if (dot2_wall2 > 0.0f)
 	{
-		ClippedVertices[1] = i_b + t2 * (i_b - i_a);
+		ClippedVertices[1] = i_a + t2 * (i_b - i_a);
 	}
 	
-	// Axe incident
 	std::vector<maths::TVecteur2<float>> contacts_points;
 	maths::TVecteur2<float> tab[2] = {ClippedVertices[0].Norm() > 0 ? ClippedVertices[0] : i_a,ClippedVertices[1].Norm() > 0 ? ClippedVertices[1] : i_b};
 	for (auto& p : tab)
 	{
-		float val = data.normal_collide->DotProduct(p);
-		if (val < 0.0f)
-		{
+		auto c = p - r_b;
+		float val = data.normal_collide->DotProduct(c);
+		if (val < 0.0f){
 			contacts_points.push_back(p);
 		}
 	}
+	
+	// Debug
+	// for (auto& c : contacts_points)
+	// {
+	// 	DrawRequest::AddRequest(3.f, c, sf::Color::Blue, 6);	
+	// }
 }
 
 void ez::physics::PhysicsManager::Gravity(float dt, GameObject& obj)
