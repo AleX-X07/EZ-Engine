@@ -4,7 +4,7 @@
 #include <imgui/imgui-SFML.h>
 
 #include <ez/Component.h>
-#include <data/Transform.h>
+#include <ez/data/Transform.h>
 
 #include <maths/maths.h>
 

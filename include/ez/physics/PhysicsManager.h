@@ -2,7 +2,7 @@
 
 #include <limits>
 
-#include <maths/globals.h>
+#include <maths/maths.h>
 
 #include <ez/GameScene.h>
 #include <ez/components/physics/2D/BoxCollider2D.h>
@@ -30,7 +30,7 @@ namespace ez::physics
 	class PhysicsManager
 	{
 	private:
-		const float m_gravity = 9.80665f;
+		maths::TVecteur2<float> m_gravity = {0.0f, 9.80665f};
 		
 		ez::GameScene* m_scene = nullptr;
 

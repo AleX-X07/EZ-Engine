@@ -5,7 +5,7 @@
 
 #include <maths/maths.h>
 
-#include <data/Transform.h>
+#include <ez/data/Transform.h>
 
 namespace ez::components::graphics
 {

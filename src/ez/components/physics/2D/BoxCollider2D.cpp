@@ -15,23 +15,11 @@ maths::Rectangle<float>& ez::components::physics::BoxCollider2D::GetShape()
 	return m_rect;
 }
 
-data::Transform2D& ez::components::physics::BoxCollider2D::GetTransform()
-{
-	return m_transform;
-}
-
-bool ez::components::physics::BoxCollider2D::OnTriggerEnter(GameObject& other)
-{
-	return false;
-}
-
-
 void ez::components::physics::BoxCollider2D::Update(float dt, systeme::Systeme& m_systeme)
 {
-	data::Transform2D tr;
-
-	tr = m_owner->GetTransform() + m_transform;
-
+	ez::components::physics::Rigidbody2D::Update(dt, m_systeme);
+	data::Transform2D tr = m_owner->GetTransform() + m_transform;
+	
 	m_rect.UpdateTransform(tr);
 
 	if (debug)
@@ -44,6 +32,11 @@ void ez::components::physics::BoxCollider2D::Update(float dt, systeme::Systeme& 
 		sf_rect.setOrigin(sf_rect.getSize() / 2.f);
 		sf_rect.setRotation(sf::degrees(tr.m_rotation));
 	}
+	for (auto& p : m_rect.GetVertices())
+	{
+		std::cout << p;
+	}
+	std::cout << std::endl;
 }
 
 void ez::components::physics::BoxCollider2D::Render(sf::RenderWindow& m_window)
@@ -65,4 +58,10 @@ void ez::components::physics::BoxCollider2D::Imgui()
 		ImGui::Checkbox("Debug",&debug);
 		ImGui::TreePop();
 	}
+}
+
+void ez::components::physics::BoxCollider2D::CreateInerties()
+{
+	auto& size = m_rect.GetSize();
+	Inerties = 1.f / 12.f * Mass * (std::pow(size.y,2),std::pow(size.x,2)); 
 }

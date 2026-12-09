@@ -4,7 +4,7 @@
 #include <maths/vecteur/vecteur3d.h>
 #include <maths/matrix/matrix.h>
 
-namespace data
+namespace ez::data
 {
 	struct Transform
 	{
@@ -16,24 +16,11 @@ namespace data
 		float m_rotation = 0.0f;
 		maths::TVecteur2<float> m_scale = { 1.0f,1.0f };
 
-		void Rotate(float angle)
-		{
-			m_rotation += angle;
-		}
-
-		void SetRotation(float angle)
-		{
-			m_rotation = angle;
-		}
-
-		Transform2D operator+(const Transform2D& other)
-		{
-			Transform2D tr;
-			tr.m_position = m_position + other.m_position;
-			tr.m_rotation = m_rotation + other.m_rotation;
-			tr.m_scale = { m_scale.x * other.m_scale.x, m_scale.y * other.m_scale.y };
-			return tr;
-		}
+		Transform2D operator+(const Transform2D& other);
+		Transform2D& operator+=(const Transform2D& other);
+		
+		void Rotate(float angle);
+		void SetRotation(float angle);
 	};
 
 	struct Transform3D final : public Transform

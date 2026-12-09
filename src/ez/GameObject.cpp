@@ -91,7 +91,7 @@ const std::string& ez::GameObject::GetName() const
 	return m_name;
 }
 
-data::Transform2D& ez::GameObject::GetTransform()
+ez::data::Transform2D& ez::GameObject::GetTransform()
 {
 	return m_transform;
 }

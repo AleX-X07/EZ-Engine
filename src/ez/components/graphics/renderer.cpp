@@ -56,7 +56,7 @@ const sf::RectangleShape& ez::components::graphics::Renderer::GetRect() const
 	return m_rect;
 }
 
-data::Transform2D& ez::components::graphics::Renderer::GetTransform()
+ez::data::Transform2D& ez::components::graphics::Renderer::GetTransform()
 {
 	return m_transform;
 }

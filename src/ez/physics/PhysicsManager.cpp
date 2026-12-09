@@ -176,7 +176,6 @@ bool ez::physics::PhysicsManager::SeparatedAxisTheorem(GameObject& obj, GameObje
 					res.incident = t_box;
 				}
 				res.normal_collide = true_res;
-				
 			}
 			continue;
 		}
@@ -315,11 +314,27 @@ void ez::physics::PhysicsManager::ResolveCollision()
 		}
 	}
 	
-	// Debug
-	// for (auto& c : contacts_points)
-	// {
-	// 	DrawRequest::AddRequest(3.f, c, sf::Color::Blue, 6);	
-	// }
+	// Impulse
+	for (auto& c : contacts_points)
+	{
+		auto ref = data.reference;
+		auto inci = data.incident;
+		maths::TVecteur2<float> rvec = (c - ref->GetTransform().m_position);
+		maths::TVecteur2<float> ivec = (c - inci->GetTransform().m_position);
+		auto n = data.normal_collide;
+		float e = std::abs(ref->Restitution - inci->Restitution);
+		
+		maths::TVecteur2<float> vrel = (inci->LineareVelocity + inci->AngularVelocity * rvec.Rotate(90.f));
+		
+		float K = 1.f / ref->Mass + 1.f / inci->Mass + std::pow(rvec.CrossProduct(*n),2) / ref->Inerties + std::pow(ivec.CrossProduct(*n),2) / inci->Inerties;
+		float j = -(1.f + e) *  (vrel.CrossProduct(*n)) / K;
+		
+		ref->LineareVelocity -= j / ref->Mass * *n;
+		ref->AngularVelocity -= j * (rvec.CrossProduct(*n)) / ref->Inerties;
+		
+		inci->LineareVelocity += j / ref->Mass * *n;
+		inci->AngularVelocity += j * (rvec.CrossProduct(*n)) / ref->Inerties;
+	}
 }
 
 void ez::physics::PhysicsManager::Gravity(float dt, GameObject& obj)
@@ -329,8 +344,8 @@ void ez::physics::PhysicsManager::Gravity(float dt, GameObject& obj)
 	{
 		if (rig->Mass > 0.0f)
 		{
-			rig->Velocity.y += m_gravity * dt;
-			rig->GetOwner()->GetTransform().m_position.y += rig->Velocity.y * dt; 
+			rig->LineareVelocity += m_gravity;
+			rig->GetOwner()->GetTransform().m_position += rig->LineareVelocity * dt; 
 		}
 	}
 }

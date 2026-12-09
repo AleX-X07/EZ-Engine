@@ -3,7 +3,7 @@
 
 #include <maths/globals.h>
 #include <maths/vecteur/vecteur2d.h>
-#include <data/Transform.h>
+#include <ez/data/Transform.h>
 
 namespace maths
 {
@@ -12,27 +12,31 @@ namespace maths
 	class Rectangle
 	{
 	private:
-		data::Transform2D m_tranform;
+		ez::data::Transform2D m_tranform;
 
 		std::vector<TVecteur2<T>> vertices;
 		std::vector<TVecteur2<T>> edges;
 		std::vector<TVecteur2<T>> normales;
+		
+		maths::TVecteur2<float> size = {0.0f,0.0f};
 
 	public:
 		Rectangle();
 		~Rectangle() = default;
 
-		void UpdateVertices(data::Transform2D& tr);
-		void UpdateTransform(data::Transform2D& transform);
+		void UpdateVertices(ez::data::Transform2D& tr);
+		void UpdateTransform(ez::data::Transform2D& transform);
 
 		std::vector<TVecteur2<T>>& GetVertices();
 		std::vector<TVecteur2<T>>& GetEdges();
 		std::vector<TVecteur2<T>>& GetNormales();
-		data::Transform2D& GetTansform();
+		ez::data::Transform2D& GetTansform();
 		
 		int GetIndexVertices(maths::TVecteur2<float>& vertice);
 		int GetIndexEdges(maths::TVecteur2<float>& edge);
 		int GetIndexNormales(maths::TVecteur2<float>& normal);
+		
+		maths::TVecteur2<float>& GetSize();
 	};
 }
 

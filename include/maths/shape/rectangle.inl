@@ -1,6 +1,5 @@
 #pragma once
 
-#include <data/Transform.h>
 #include "rectangle.h"
 
 namespace maths
@@ -18,7 +17,7 @@ namespace maths
 	};
 
 	template<NumberT T>
-	void Rectangle<T>::UpdateVertices(data::Transform2D& tr)
+	void Rectangle<T>::UpdateVertices(ez::data::Transform2D& tr)
 	{
 		auto size = tr.m_scale;
 		// top left, top right, bottom right, bottom left  
@@ -46,9 +45,9 @@ namespace maths
 	}
 
 	template<NumberT T>
-	void Rectangle<T>::UpdateTransform(data::Transform2D& other)
-	{	 
-		data::Transform2D tr = m_tranform + other;
+	void Rectangle<T>::UpdateTransform(ez::data::Transform2D& other)
+	{
+		ez::data::Transform2D tr = m_tranform + other;
 		UpdateVertices(tr);
 	}
 
@@ -71,7 +70,7 @@ namespace maths
 	}
 
 	template<NumberT T>
-	data::Transform2D& Rectangle<T>::GetTansform()
+	ez::data::Transform2D& Rectangle<T>::GetTansform()
 	{
 		return m_tranform;
 	}
@@ -118,5 +117,13 @@ namespace maths
 			}
 		}
 		return -1;
+	}
+
+	template <NumberT T>
+	maths::TVecteur2<float>& Rectangle<T>::GetSize()
+	{
+		size.y = edges[1].Norm();
+		size.x = edges[0].Norm();
+		return size;
 	}
 }
