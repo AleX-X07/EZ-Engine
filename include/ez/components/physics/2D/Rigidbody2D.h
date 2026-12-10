@@ -15,7 +15,7 @@ namespace ez::components::physics
 		
 		// Physics var
 		float Mass = 0.0f;
-		float Restitution = 0.0f; // entre 0 et 1, 1 = très dure
+		float Restitution = 0.0f; // entre 0 et 1, 0 = très dure
 		float Inerties = 0.0f;
 		
 		// Behaviour 
@@ -40,8 +40,9 @@ namespace ez::components::physics
 		virtual bool OnTriggerStay(GameObject& other) { return false; }
 		virtual bool OnTriggerLeave(GameObject& other) {return false; }
 		
-		virtual void CreateInerties() {}
-		
 		data::Transform2D& GetTransform();
+		
+	protected:
+		virtual void CreateInerties() {}
 	};
 }

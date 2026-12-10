@@ -37,6 +37,8 @@ namespace ez::physics
 		std::vector<ez::GameObject*> m_collider;
 		
 		CollideData data;
+		
+		bool gravity = false;
 
 	public:
 		PhysicsManager() = default;
@@ -45,7 +47,8 @@ namespace ez::physics
 		void SetScene(ez::GameScene* scene);
 		
 		void Update(float dt, systeme::Systeme& m_systeme);
-
+		void Imgui();
+		
 	private:
 		void SetObjectWithCollider();
 		maths::TVecteur2<float> MaxPoint(std::vector<maths::TVecteur2<float>>& tab);
@@ -58,7 +61,7 @@ namespace ez::physics
 		bool CheckCollisionOBB(GameObject& obj, GameObject& other);
 
 		// Resolve collisions
-		void ResolveCollision();
+		void ResolveCollision(float dt);
 		
 		// Physique
 		void Gravity(float dt, GameObject& obj);

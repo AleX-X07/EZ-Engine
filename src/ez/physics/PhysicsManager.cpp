@@ -8,6 +8,7 @@
 
 #include <ez/rendering/DrawRequest.h>
 
+
 void ez::physics::PhysicsManager::SetScene(ez::GameScene* scene)
 {
 	m_scene = scene;
@@ -40,8 +41,8 @@ void ez::physics::PhysicsManager::Update(float dt, systeme::Systeme& m_systeme)
 				{
 					if (CheckCollisionOBB(*box->GetOwner(), *other))
 					{
-						std::cout << "test" << std::endl;
-						ResolveCollision();
+						//std::cout << "test" << std::endl;
+						ResolveCollision(dt);
 					}
 				}
 				else
@@ -50,6 +51,15 @@ void ez::physics::PhysicsManager::Update(float dt, systeme::Systeme& m_systeme)
 				}
 			}	
 		}
+	}
+}
+
+void ez::physics::PhysicsManager::Imgui()
+{
+	if (ImGui::TreeNode("Physics"))
+	{
+		ImGui::Checkbox("Physics", &gravity);
+		ImGui::TreePop();
 	}
 }
 
@@ -217,7 +227,7 @@ bool ez::physics::PhysicsManager::CheckCollisionOBB(GameObject& obj, GameObject&
 	return SeparatedAxisTheorem(obj,other,data);
 }
 
-void ez::physics::PhysicsManager::ResolveCollision()
+void ez::physics::PhysicsManager::ResolveCollision(float dt)
 {
 	maths::TVecteur2<float>* normal = nullptr;
 	float dot = std::numeric_limits<float>::max();
@@ -315,37 +325,89 @@ void ez::physics::PhysicsManager::ResolveCollision()
 	}
 	
 	// Impulse
+	auto ref = data.reference;
+	auto inci = data.incident;
+	
+	//std::cout << "Current collide : " << ref->GetOwner()->GetName() << " (ref) avec " << inci->GetOwner()->GetName() << "(inci)" << std::endl;
+	
+	float rinvmass = 1.f / ref->Mass;
+	float iinvmass = 1.f / inci->Mass;
+	
+	float rinviner = 1.f / ref->Inerties;
+	float iinviner = 1.f / inci->Inerties;
+	
+	if (ref->isStatic || ref->Mass == 0.0f)
+	{
+		rinvmass = 0.0f;
+		rinviner = 0.0f;
+	}
+	
+	if (inci->isStatic || inci->Mass == 0.0f)
+	{
+		iinvmass = 0.0f;
+		iinviner = 0.0f;
+	}
+	
+	std::cout << "contacts: " << contacts_points.size()
+		  << " depth: " << data.depth
+		  << " n: (" << data.normal_collide->x << "," << data.normal_collide->y << ")"
+		  << std::endl;
+
 	for (auto& c : contacts_points)
 	{
-		auto ref = data.reference;
-		auto inci = data.incident;
-		maths::TVecteur2<float> rvec = (c - ref->GetTransform().m_position);
-		maths::TVecteur2<float> ivec = (c - inci->GetTransform().m_position);
+		maths::TVecteur2<float> rvec = (c - (ref->GetOwner()->GetTransform().m_position + ref->GetTransform().m_position));
+		maths::TVecteur2<float> ivec = (c - (inci->GetOwner()->GetTransform().m_position + inci->GetTransform().m_position));
 		auto n = data.normal_collide;
-		float e = std::abs(ref->Restitution - inci->Restitution);
+		float e = std::max(inci->Restitution, ref->Restitution);
 		
-		maths::TVecteur2<float> vrel = (inci->LineareVelocity + inci->AngularVelocity * rvec.Rotate(90.f));
+		maths::TVecteur2<float> ivecrot = ivec;
+		maths::TVecteur2<float> rvecrot = rvec;
 		
-		float K = 1.f / ref->Mass + 1.f / inci->Mass + std::pow(rvec.CrossProduct(*n),2) / ref->Inerties + std::pow(ivec.CrossProduct(*n),2) / inci->Inerties;
-		float j = -(1.f + e) *  (vrel.CrossProduct(*n)) / K;
+		maths::TVecteur2<float> vrel = ((inci->LineareVelocity + inci->AngularVelocity * ivecrot.Rotate(90.f)) - (ref->LineareVelocity + ref->AngularVelocity * rvecrot.Rotate(90.f)));
 		
-		ref->LineareVelocity -= j / ref->Mass * *n;
-		ref->AngularVelocity -= j * (rvec.CrossProduct(*n)) / ref->Inerties;
+		float vn = vrel.DotProduct(*n);
 		
-		inci->LineareVelocity += j / ref->Mass * *n;
-		inci->AngularVelocity += j * (rvec.CrossProduct(*n)) / ref->Inerties;
+		if (vrel.DotProduct(*n) > 0)
+		{
+			continue;
+		}
+		
+		float K = rinvmass + iinvmass + std::pow(rvec.CrossProduct(*n),2) * rinviner + std::pow(ivec.CrossProduct(*n),2) * iinviner;
+		if (K <= EPSILON)
+		{
+			return;
+		}
+		
+		std::cout << "  vrel.n: " << vn << " e: " << e << " K: " << K << std::endl;
+		if (vn > 0) { std::cout << "  -> skip (separating)" << std::endl; continue; }
+		
+		float j = -(1.f + e) *  (vrel.DotProduct(*n)) / K;
+		
+		//j /= contacts_points.size();
+		
+		ref->LineareVelocity -= j * rinvmass * *n;
+		ref->AngularVelocity -= j * (rvec.CrossProduct(*n)) * rinviner;
+		
+		inci->LineareVelocity += j * iinvmass * *n;
+		inci->AngularVelocity += j * (ivec.CrossProduct(*n)) * iinviner;
 	}
+	
+	auto toto = *(data.normal_collide) * data.depth * rinvmass / (rinvmass + iinvmass);
+	auto tata = *(data.normal_collide) * data.depth * iinvmass / (rinvmass + iinvmass);
+	
+	ref->GetOwner()->GetTransform().m_position -= toto;
+	inci->GetOwner()->GetTransform().m_position += tata;
 }
 
 void ez::physics::PhysicsManager::Gravity(float dt, GameObject& obj)
 {
-	auto rig = obj.GetComponent<ez::components::physics::Rigidbody2D>();
-	if (rig)
+	if (gravity)
 	{
-		if (rig->Mass > 0.0f)
+		auto rig = obj.GetComponent<ez::components::physics::Rigidbody2D>();
+		if (rig && !rig->isStatic)
 		{
-			rig->LineareVelocity += m_gravity;
-			rig->GetOwner()->GetTransform().m_position += rig->LineareVelocity * dt; 
-		}
+			rig->LineareVelocity += m_gravity * dt;
+			//rig->GetOwner()->GetTransform().m_position += rig->LineareVelocity * dt; 
+		}	
 	}
 }

@@ -2,6 +2,7 @@
 
 ez::components::physics::BoxCollider2D::BoxCollider2D(GameObject* owner) : Rigidbody2D(owner)
 {
+    CreateInerties();
 	sf_rect.setSize({ 1.f,1.f });
 }
 
@@ -32,11 +33,6 @@ void ez::components::physics::BoxCollider2D::Update(float dt, systeme::Systeme& 
 		sf_rect.setOrigin(sf_rect.getSize() / 2.f);
 		sf_rect.setRotation(sf::degrees(tr.m_rotation));
 	}
-	for (auto& p : m_rect.GetVertices())
-	{
-		std::cout << p;
-	}
-	std::cout << std::endl;
 }
 
 void ez::components::physics::BoxCollider2D::Render(sf::RenderWindow& m_window)
@@ -56,6 +52,11 @@ void ez::components::physics::BoxCollider2D::Imgui()
 		ImGui::Checkbox("Static", &isStatic);
 		ImGui::Checkbox("Trigger", &isTrigger);
 		ImGui::Checkbox("Debug",&debug);
+		ImGui::DragFloat2("LineareVelocity", &LineareVelocity.x, 1.f);
+		ImGui::DragFloat("AngularVelocity", &AngularVelocity);
+		ImGui::DragFloat("Inerties", &Inerties);
+		ImGui::DragFloat("Mass", &Mass);
+		ImGui::DragFloat("Restitution", &Restitution);
 		ImGui::TreePop();
 	}
 }
@@ -63,5 +64,5 @@ void ez::components::physics::BoxCollider2D::Imgui()
 void ez::components::physics::BoxCollider2D::CreateInerties()
 {
 	auto& size = m_rect.GetSize();
-	Inerties = 1.f / 12.f * Mass * (std::pow(size.y,2),std::pow(size.x,2)); 
+	Inerties = 1.f / 12.f * Mass * (std::pow(size.y,2) + std::pow(size.x,2)); 
 }

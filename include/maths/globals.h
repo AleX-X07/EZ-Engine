@@ -4,6 +4,9 @@
 
 namespace maths
 {
+	
+#define EPSILON 0.00001f
+
 	template<typename T>
 	concept NumberT = std::is_integral_v<T> || std::is_floating_point_v<T>;
 

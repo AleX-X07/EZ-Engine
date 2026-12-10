@@ -51,6 +51,7 @@ void MainLoop::UpdatePhysics()
 	auto* c_scene = m_game.GetCurrentScene();
 	m_physics.SetScene(c_scene);
 	m_physics.Update(dt,m_systeme);
+	m_physics.Imgui();
 }
 
 void MainLoop::Render()
