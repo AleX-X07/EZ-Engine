@@ -61,7 +61,11 @@ namespace ez::physics
 		bool CheckCollisionOBB(GameObject& obj, GameObject& other);
 
 		// Resolve collisions
-		void ResolveCollision(float dt);
+		void Clipping(maths::TVecteur2<float> (&ClippedVertices)[2], 
+			maths::TVecteur2<float>& r_a, maths::TVecteur2<float>& r_b, 
+			maths::TVecteur2<float>& i_a, maths::TVecteur2<float>& i_b);
+		void Impulse(std::vector<maths::TVecteur2<float>>& contact_points);
+		void ResolveCollision();
 		
 		// Physique
 		void Gravity(float dt, GameObject& obj);
